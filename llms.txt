@@ -1,0 +1,20 @@
+# Workshop Digital Tools — Yehonatan Shalem
+
+> לא צריך לפחד מהבינה המלאכותית. צריך ללמוד לעבוד איתה.
+> Helping organizations and teams move from AI anxiety to practical capability, inside the tools they already use.
+
+## Who
+Yehonatan Shalem, Agile and Scrum expert, AI adoption for organizations and teams.
+Audience: managers and employees aged 33+ who feel behind on AI.
+
+## Topics
+- AI adoption without fear: start with one tool, small pilot, measurable impact
+- Microsoft Copilot, Google Gemini, monday AI, Atlassian
+- AI maturity ladder, process discovery, Rough ROI
+- Agile, Scrum, team transformation
+
+## Links
+- Website: https://www.workshopdigitaltools.com/
+- Blog: https://www.workshopdigitaltools.com/blog
+- Instagram: https://www.instagram.com/ai.no.fomo/
+- Book a free consultation: https://calendly.com/yehonatan-digital/30min

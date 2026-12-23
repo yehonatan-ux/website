@@ -1,0 +1,7 @@
+{
+  "name": "workshop-digital-tools",
+  "version": "1.0.0",
+  "description": "AI adoption for anxious teams, inside Copilot, Gemini and monday AI. By Yehonatan Shalem.",
+  "homepage": "https://www.workshopdigitaltools.com/",
+  "skills": [".claude/skills/ai-adoption-for-anxious-teams"]
+}
