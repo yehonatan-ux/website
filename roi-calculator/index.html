@@ -154,6 +154,15 @@
     header.hero{margin-bottom:0} .btn-row,.cta,.skip{display:none}
     .card{box-shadow:none} .results{position:static}
   }
+
+  /* Explicit contrast guard: never white-on-white, even if variables fail in an embed */
+  body,.card,.intro,.info-card,.metric,.status{color:#081c28}
+  .card,.intro,.info-card{background:#ffffff}
+  .card h2,.intro h2,.info-card h3,label{color:#081c28}
+  .card .sub,.hint,.intro p,.info-card p,.info-card li,.metric .m-label,.metric .m-note{color:#24424f}
+  input[type="text"],input[type="number"]{color:#081c28;background:#ffffff}
+  header.hero,.cta,.metric.hero-metric{background:#0b2239;color:#ffffff}
+  header.hero p,.cta p,.metric.hero-metric .m-note{color:#e6f4f6}
 </style>
 </head>
 <body>
