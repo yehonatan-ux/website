@@ -1,31 +1,36 @@
 # ROI Calculator
 
-Accessible Hebrew RTL return-on-investment calculator for
-workshopdigitaltools.com, revised after QA on 2026-12-27.
+Accessible Hebrew RTL calculator for workshopdigitaltools.com, rewritten
+in simple Hebrew after QA on 2026-12-27 for a low-level reader.
 
-Questionnaire: process (optional), people, frequency per week/month
-(week converts ×4.33), current duration in minutes/hours, expected AI
-saving 10–70% (conservative 30% default, including checking time) with
-derived minutes saved, optional measured minutes override, hourly value
-(employee full cost vs self-employed billing/time value before VAT),
-optional one-time setup/training and annual licence costs, or a
-"don't know" break-even budget.
+One time system only: current duration and optional measured saving are
+entered as hours + minutes fields and echoed in words (שעה וחצי,
+שעתיים, 45 דקות). Frequency is one unit only — times per month
+(helper: once a week write 4, twice a week write 8). No week/month or
+minutes/hours toggles. Entering a measured saving disables and greys
+the saving-percent slider with an explicit note. Example load and clear
+reset every field, note, slider and result.
 
-Result leads with first-year net (or annual value before costs),
-hours/month, rounded payback, plain-Hebrew return per shekel, half-saving
-sensitivity, and maximum worthwhile annual budget. Missing data is shown
-as אין נתון, never invented. Absurd values trigger a likely-typo warning
-instead of a confident verdict. Example: weekly 2h report at ₪160/h =
-₪16,627 gross/year.
+Plain language throughout: כמה עולה שעת עבודה של אדם אחד, מה נשאר
+לכם ביד בשנה הראשונה, כמה כסף תחסכו בשנה לפני שמשלמים על הפתרון,
+על כל שקל שתשקיעו יחזרו כ־X שקלים (gross return, including the
+shekel invested), עד כמה כדאי לשלם בשנה, and ואם טעינו והחיסכון
+קטן בחצי? with a full explanatory sentence. Durations are formatted
+in words, payback is rounded to whole months and capped at
+יותר מ־3 שנים — כנראה לא משתלם. Empty and filled result labels are
+identical. Missing data is אין נתון, never invented; absurd values
+trigger a likely-typo warning. Example: weekly 2-hour report at
+₪160/h, all of it saved via the measured-time fields = ₪16,627/year
+before costs (frequency field shows 4.33 for once a week).
 
 ## Recommendation download
 
 "הורדת המלצה" generates a client-side PDF (no server) named
 `hamlatza-yehonatan-shalem.pdf`, branded יהונתן שלם · ייעוץ והטמעת AI
-לארגונים, with the entered process, assumptions, net/range result, next
-step, Calendly and site links. It is a sharp rendered page inside the PDF
-(not selectable text), chosen for reliable Hebrew RTL rendering in every
-browser without embedding a Hebrew font.
+לארגונים, with the entered process, assumptions in simple Hebrew,
+result, next step, Calendly and site links. It is a sharp rendered
+page inside the PDF (not selectable text), chosen for reliable Hebrew
+RTL rendering in every browser without embedding a Hebrew font.
 
 ## Usage logs
 

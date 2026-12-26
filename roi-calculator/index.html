@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="מחשבון החזר השקעה להערכת החיסכון מתהליך חוזר בעזרת AI.">
+<meta name="description" content="מחשבון פשוט: כמה זמן וכסף אפשר לחסוך בתהליך חוזר בעזרת AI.">
 <link rel="icon" href="data:,">
-<title>מחשבון החזר השקעה — כמה עולה התהליך החוזר?</title>
+<title>כמה כסף תחסכו? — מחשבון פשוט לתהליך חוזר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -63,6 +63,10 @@ input[aria-invalid=true]{border-color:var(--bad)}
 input[type=range]{width:100%;min-height:44px;accent-color:var(--teal)}
 .range-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-weight:700}
 .derived{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700}
+.time-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.time-row label{font-size:.95rem;color:var(--muted);margin-bottom:4px}
+.field.disabled{opacity:.55}
+input[type=range]:disabled{cursor:not-allowed}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer}
 .check input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--teal);margin-top:3px}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -122,12 +126,12 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <header class="hero"><div class="hero-inner">
 <h1>כמה עולה <span class="hl">התהליך החוזר</span> הזה?</h1>
 <p>סיכום מסמכי היתר, הכנת הצעת מחיר, דוח שבועי או מענה חוזר — תהליך קטן שחוזר על עצמו יכול לעלות הרבה יותר ממה שנדמה. ענו על כמה שאלות פשוטות וקבלו הערכה ברורה. מה שלא ידוע יסומן ״אין נתון״, לא ננחש.</p>
-<div class="formula"><p class="f-label">איך מחשבים?</p><p class="f-body">אנשים × פעמים בחודש × זמן שנחסך × שווי שעה × 12, פחות עלות הפתרון</p></div>
+<div class="formula"><p class="f-label">איך מחשבים?</p><p class="f-body">אנשים × פעמים בחודש × זמן שייחסך בכל פעם × מחיר שעת עבודה × 12 חודשים, פחות מה ששילמתם על הפתרון</p></div>
 </div></header>
 <main class="wrap" id="calculator">
 <section class="intro" aria-labelledby="intro-title">
 <h2 id="intro-title">בקצרה: בודקים אם AI באמת משתלם</h2>
-<p>בוחרים תהליך אחד חוזר. לא צריך לדעת מראש כמה דקות AI יחסוך או כמה פתרון עולה — המחשבון יעזור להעריך בזהירות ויראה גם מה קורה אם החיסכון קטן בחצי.</p>
+<p>בוחרים תהליך אחד חוזר. לא צריך לדעת מראש כמה דקות AI יחסוך או כמה פתרון עולה — המחשבון יעזור להעריך בזהירות, ויראה גם מה יקרה אם טעינו והחיסכון יהיה קטן בחצי ממה שחשבתם.</p>
 </section>
 <div class="grid">
 <section class="card" aria-labelledby="form-title">
@@ -146,46 +150,46 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <p class="error" id="people-error" role="alert"></p>
 </div>
 <div class="field">
-<span class="field-label" id="freq-label">כמה פעמים כל אדם עושה זאת? <span class="req" aria-hidden="true">*</span></span>
-<div class="toggle" role="radiogroup" aria-labelledby="freq-label">
-<label><input type="radio" name="freq-unit" value="week" checked> בשבוע</label>
-<label><input type="radio" name="freq-unit" value="month"> בחודש</label>
-</div>
-<p class="hint" id="volume-hint">פעם בשבוע היא בערך 4.33 פעמים בחודש. המחשבון ממיר לבד.</p>
-<div class="input-row"><input type="number" id="volume" inputmode="decimal" min="0" step="any" required aria-required="true" aria-describedby="volume-hint volume-error" placeholder="למשל 1"><span class="unit" id="volume-unit">פעמים / שבוע</span></div>
+<label for="volume">כמה פעמים בחודש כל אדם עושה זאת? <span class="req" aria-hidden="true">*</span></label>
+<p class="hint" id="volume-hint">עושים את זה פעם בשבוע? כתבו 4. פעמיים בשבוע? כתבו 8.</p>
+<div class="input-row"><input type="number" id="volume" inputmode="decimal" min="0" step="any" required aria-required="true" aria-describedby="volume-hint volume-error" placeholder="למשל 4"><span class="unit">פעמים בחודש</span></div>
 <p class="error" id="volume-error" role="alert"></p>
 </div>
 <div class="field">
-<span class="field-label" id="duration-label">כמה זמן זה לוקח היום בכל פעם? <span class="req" aria-hidden="true">*</span></span>
-<div class="toggle" role="radiogroup" aria-labelledby="duration-label">
-<label><input type="radio" name="duration-unit" value="minutes" checked> בדקות</label>
-<label><input type="radio" name="duration-unit" value="hours"> בשעות</label>
+<span class="field-label">כמה זמן זה לוקח היום בכל פעם? <span class="req" aria-hidden="true">*</span></span>
+<p class="hint" id="duration-hint">למשל שעה וחצי: כתבו 1 בשעות ו־30 בדקות. שלוש שעות: כתבו 3 בשעות.</p>
+<div class="time-row">
+<div><label for="duration-hours">שעות</label><input type="number" id="duration-hours" inputmode="decimal" min="0" step="any" aria-describedby="duration-hint duration-error" placeholder="למשל 1"></div>
+<div><label for="duration-minutes">דקות</label><input type="number" id="duration-minutes" inputmode="decimal" min="0" step="any" aria-describedby="duration-hint duration-error" placeholder="למשל 30"></div>
 </div>
-<div class="input-row"><input type="number" id="duration" inputmode="decimal" min="0" step="any" required aria-required="true" aria-describedby="duration-error" placeholder="למשל 180"><span class="unit" id="duration-unit">דקות</span></div>
+<p class="derived" id="duration-echo" style="margin-top:10px">כתבו כמה זמן זה לוקח היום.</p>
 <p class="error" id="duration-error" role="alert"></p>
 </div>
-<div class="field">
+<div class="field" id="saving-field">
 <label for="saving-pct">כמה מהזמן הזה AI יכול לחסוך?</label>
 <p class="hint" id="saving-hint">הערכה זהירה: 30%. כולל זמן בדיקה ותיקונים של התוצאה. אם לא בטוחים, השאירו 30%.</p>
 <input type="range" id="saving-pct" min="10" max="70" step="5" value="30" aria-describedby="saving-hint derived">
 <div class="range-row"><span>10%</span><span id="saving-value">30%</span><span>70%</span></div>
-<p class="derived" id="derived">הזינו זמן נוכחי כדי לראות כמה דקות ייחסכו בכל פעם.</p>
+<p class="derived" id="derived">כתבו כמה זמן זה לוקח היום, ונראה כמה זמן ייחסך בכל פעם.</p>
 </div>
 <div class="field">
-<label for="minutes-override">או: דקות שנחסכות בכל פעם <span class="opt">(לא חובה)</span></label>
-<p class="hint" id="override-hint">רק אם יש לכם מספר מדוד. אם תמלאו כאן, הוא יחליף את אחוז החיסכון.</p>
-<div class="input-row"><input type="number" id="minutes-override" inputmode="decimal" min="0" step="any" aria-describedby="override-hint minutes-override-error" placeholder="למשל 90"><span class="unit">דקות</span></div>
-<p class="error" id="minutes-override-error" role="alert"></p>
+<span class="field-label">יודעים בדיוק כמה זמן ייחסך בכל פעם? כתבו כאן <span class="opt">(לא חובה)</span></span>
+<p class="hint" id="override-hint">רק אם מדדתם בעצמכם. אם תכתבו כאן, האחוז שלמעלה יכבה.</p>
+<div class="time-row">
+<div><label for="override-hours">שעות</label><input type="number" id="override-hours" inputmode="decimal" min="0" step="any" aria-describedby="override-hint override-error" placeholder="למשל 0"></div>
+<div><label for="override-minutes">דקות</label><input type="number" id="override-minutes" inputmode="decimal" min="0" step="any" aria-describedby="override-hint override-error" placeholder="למשל 30"></div>
+</div>
+<p class="error" id="override-error" role="alert"></p>
 </div>
 <div class="field">
-<label for="hourly">מה שווי שעת העבודה? <span class="req" aria-hidden="true">*</span></label>
-<p class="hint" id="hourly-hint">שכירים: עלות מעביד מלאה. עצמאים ובעלי סטודיו: תעריף חיוב או שווי הזמן שיתפנה, לפני מע״מ.</p>
+<label for="hourly">כמה עולה שעת עבודה של אדם אחד? <span class="req" aria-hidden="true">*</span></label>
+<p class="hint" id="hourly-hint">שכירים: כמה עולה למעסיק שעה אחת, כולל הכול. עצמאים: כמה אתם גובים לשעה, בלי מע״מ.</p>
 <div class="input-row"><input type="number" id="hourly" inputmode="decimal" min="0" step="any" required aria-required="true" aria-describedby="hourly-hint hourly-error" placeholder="למשל 220"><span class="unit">₪ / שעה</span></div>
 <p class="error" id="hourly-error" role="alert"></p>
 </div>
 <div class="field">
-<label class="check" for="dont-know"><input type="checkbox" id="dont-know"> לא יודעים כמה פתרון עולה — חשבו תקציב מקסימלי משתלם</label>
-<p class="hint">אז נראה עד איזו עלות שנתית עדיין נשאר חיסכון.</p>
+<label class="check" for="dont-know"><input type="checkbox" id="dont-know"> לא יודעים כמה זה עולה? נחשב עד כמה כדאי לשלם</label>
+<p class="hint">נראה לכם עד כמה כדאי לשלם בשנה. אם הפתרון עולה פחות מזה, אתם מרוויחים.</p>
 </div>
 <div class="field">
 <label for="setup-cost">עלות הקמה והדרכה חד־פעמית <span class="opt">(לא חובה)</span></label>
@@ -194,7 +198,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 </div>
 <div class="field">
 <label for="annual-cost">רישיונות ושירות לשנה <span class="opt">(לא חובה)</span></label>
-<p class="hint" id="annual-hint">רק העלות שחוזרת כל שנה. בלי עלויות נחשב חיסכון גולמי ותקציב מקסימלי.</p>
+<p class="hint" id="annual-hint">רק מה שמשלמים כל שנה. אם לא תכתבו עלויות, נראה כמה תחסכו לפני עלויות, ועד כמה כדאי לשלם.</p>
 <div class="input-row"><input type="number" id="annual-cost" inputmode="decimal" min="0" step="any" aria-describedby="annual-hint annual-cost-error" placeholder="למשל 6000"><span class="unit">₪ / שנה</span></div>
 <p class="error" id="annual-cost-error" role="alert"></p>
 </div>
@@ -213,13 +217,13 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <p class="sub">הערכה זהירה לבחירת פיילוט — לא הבטחת חיסכון.</p>
 <div class="status" id="status-box"><p id="status-text">אין נתון עדיין — מלאו את השדות הנדרשים או טענו את הדוגמה.</p></div>
 <div class="metrics">
-<div class="metric hero-metric"><p class="m-label" id="hero-label">חיסכון שנתי נטו</p><p class="m-value" id="m-hero">אין נתון</p><p class="m-note" id="m-hero-note">אחרי עלות הפתרון</p></div>
-<div class="metric"><p class="m-label">שעות שנחסכות בחודש</p><p class="m-value" id="m-hours">אין נתון</p><p class="m-note" id="m-hours-note">לכל האנשים יחד</p></div>
-<div class="metric"><p class="m-label">ערך שנתי לפני עלויות</p><p class="m-value" id="m-gross">אין נתון</p><p class="m-note" id="m-gross-note">שווי הזמן שייחסך</p></div>
-<div class="metric"><p class="m-label">תוך כמה זמן העלות מתכסה?</p><p class="m-value" id="m-payback">אין נתון</p><p class="m-note" id="m-payback-note">לפי החיסכון החודשי</p></div>
-<div class="metric"><p class="m-label">החזר על כל שקל</p><p class="m-value" id="m-roi">אין נתון</p><p class="m-note" id="m-roi-note">בשפה פשוטה, בלי אחוזים מבלבלים</p></div>
-<div class="metric"><p class="m-label">אם החיסכון יהיה חצי</p><p class="m-value" id="m-half">אין נתון</p><p class="m-note" id="m-half-note">בדיקת זהירות</p></div>
-<div class="metric"><p class="m-label">תקציב שנתי מקסימלי משתלם</p><p class="m-value" id="m-breakeven">אין נתון</p><p class="m-note" id="m-breakeven-note">מעליו לא נשאר חיסכון</p></div>
+<div class="metric hero-metric"><p class="m-label">מה נשאר לכם ביד בשנה הראשונה</p><p class="m-value" id="m-hero">אין נתון</p><p class="m-note" id="m-hero-note">אחרי ששילמתם על הפתרון</p></div>
+<div class="metric"><p class="m-label">כמה זמן תחסכו בחודש</p><p class="m-value" id="m-hours">אין נתון</p><p class="m-note" id="m-hours-note">לכל האנשים יחד</p></div>
+<div class="metric"><p class="m-label">כמה כסף תחסכו בשנה</p><p class="m-value" id="m-gross">אין נתון</p><p class="m-note" id="m-gross-note">לפני שמשלמים על הפתרון</p></div>
+<div class="metric"><p class="m-label">תוך כמה זמן הכסף שהשקעתם יחזור?</p><p class="m-value" id="m-payback">אין נתון</p><p class="m-note" id="m-payback-note">לפי הכסף שתחסכו בכל חודש</p></div>
+<div class="metric"><p class="m-label">על כל שקל שתשקיעו</p><p class="m-value" id="m-roi">אין נתון</p><p class="m-note" id="m-roi-note">כמה שקלים יחזרו אליכם בשנה הראשונה</p></div>
+<div class="metric"><p class="m-label">ואם טעינו והחיסכון קטן בחצי?</p><p class="m-value" id="m-half">אין נתון</p><p class="m-note" id="m-half-note">נניח שייחסך רק חצי מהזמן שחשבתם</p></div>
+<div class="metric"><p class="m-label">עד כמה כדאי לשלם בשנה?</p><p class="m-value" id="m-breakeven">אין נתון</p><p class="m-note" id="m-breakeven-note">אם הפתרון עולה פחות מזה בשנה, אתם מרוויחים</p></div>
 </div>
 <div class="steps" id="steps" hidden><h3>איך הגענו למספר</h3><ol id="steps-list"></ol></div>
 <p class="sr-only" aria-live="polite" id="live-summary"></p>
@@ -228,16 +232,16 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <section class="info" aria-labelledby="how-title">
 <h2 id="how-title" class="sr-only">איך להשתמש במחשבון נכון</h2>
 <div class="info-grid">
-<article class="info-card"><h3>הדוגמה: הדוח השבועי</h3><p>אדם אחד מבזבז שעתיים בכל יום ראשון על דוח, וכל הזמן הזה נחסך: פעם בשבוע × 120 דקות × 160 ₪ לשעה — כ־16,627 ₪ בשנה, לפני עלות הפתרון. עכשיו חשבו מה קורה בצוות של שלושה.</p></article>
-<article class="info-card"><h3>איך לא לנפח את המספר</h3><ul><li>התחילו ב־30% חיסכון, כולל בדיקה ותיקונים.</li><li>השתמשו בשווי שעה אמיתי, לפני מע״מ.</li><li>הכניסו גם הקמה, הדרכה ורישיונות.</li><li>אם אין מספר — סמנו ״לא יודעים״. ״אין נתון״ עדיף מניחוש.</li></ul></article>
-<article class="info-card"><h3>מה עושים עם התוצאה</h3><p>אם גם בחצי חיסכון נשאר נטו חיובי, זה מועמד טוב לפיילוט קטן ומדוד: כלי אחד, צוות אחד, מדידת זמן לפני ואחרי. אם לא — בוחרים תהליך אחר קודם.</p></article>
+<article class="info-card"><h3>הדוגמה: הדוח השבועי</h3><p>אדם אחד מבזבז שעתיים בכל יום ראשון על דוח. בדוגמה הזאת כל השעתיים נחסכות, ומחיר שעת העבודה הוא 160 ₪ — כ־16,627 ₪ בשנה, לפני שמשלמים על הפתרון. בגלל שכל הזמן נחסך, בדוגמה כתבנו זמן מדוד במקום אחוז. בחיים האמיתיים מתחילים בזהירות, עם 30%.</p></article>
+<article class="info-card"><h3>איך לא לנפח את המספר</h3><ul><li>התחילו ב־30% חיסכון, כולל בדיקה ותיקונים.</li><li>כתבו מחיר אמיתי של שעת עבודה, בלי מע״מ.</li><li>הכניסו גם הקמה, הדרכה ורישיונות.</li><li>אם אין מספר — סמנו ״לא יודעים״. ״אין נתון״ עדיף מניחוש.</li></ul></article>
+<article class="info-card"><h3>מה עושים עם התוצאה</h3><p>ואם טעינו והחיסכון קטן בחצי? אם גם אז נשאר כסף ביד, שווה לנסות בקטן ולמדוד: כלי אחד, צוות אחד, מדידת זמן לפני ואחרי. אם לא נשאר כסף ביד — בוחרים תהליך אחר קודם.</p></article>
 </div>
 </section>
 <section class="cta" aria-labelledby="cta-title">
-<div><h2 id="cta-title">רוצים לבדוק את זה על תהליך אמיתי?</h2><p>שיחת מיפוי קצרה ללא עלות: נבדוק את ההנחות, נבחר תהליך אחד לפיילוט ונראה אם יש שם החזר אמיתי. בלי התחייבות.</p></div>
+<div><h2 id="cta-title">רוצים לבדוק את זה על תהליך אמיתי?</h2><p>שיחת מיפוי קצרה ללא עלות: נבדוק את ההנחות, נבחר תהליך אחד לפיילוט ונראה אם זה באמת משתלם. בלי התחייבות.</p></div>
 <a class="btn-link" id="cta-link" href="https://calendly.com/yehonatan-digital/30min" target="_blank" rel="noopener">קביעת שיחת ייעוץ ללא עלות</a>
 </section>
-<footer><p>מחשבון החזר השקעה להערכה ראשונית בלבד, מאת יהונתן שלם · ייעוץ והטמעת AI לארגונים. שם התהליך אינו נשמר בלוג השימוש המקומי בדפדפן.</p></footer>
+<footer><p>מחשבון פשוט להערכה ראשונית בלבד, מאת יהונתן שלם · ייעוץ והטמעת AI לארגונים. שם התהליך אינו נשמר בלוג השימוש המקומי בדפדפן.</p></footer>
 </main>
 <script>
 (function(){
@@ -249,74 +253,97 @@ function logEvent(type,data){var entry={ts:new Date().toISOString(),type:type};i
 var lastSig="",calcTimer=null;
 function logCalculation(data){var sig=JSON.stringify(data);if(sig===lastSig)return;clearTimeout(calcTimer);calcTimer=setTimeout(function(){lastSig=sig;logEvent("calculation",data)},1500)}
 function $(id){return document.getElementById(id)}
-var els={task:$("task"),people:$("people"),volume:$("volume"),duration:$("duration"),saving:$("saving-pct"),savingValue:$("saving-value"),derived:$("derived"),override:$("minutes-override"),hourly:$("hourly"),dontKnow:$("dont-know"),setup:$("setup-cost"),annual:$("annual-cost"),statusBox:$("status-box"),statusText:$("status-text"),heroLabel:$("hero-label"),hero:$("m-hero"),heroNote:$("m-hero-note"),hours:$("m-hours"),hoursNote:$("m-hours-note"),gross:$("m-gross"),grossNote:$("m-gross-note"),payback:$("m-payback"),paybackNote:$("m-payback-note"),roi:$("m-roi"),roiNote:$("m-roi-note"),half:$("m-half"),halfNote:$("m-half-note"),breakeven:$("m-breakeven"),breakevenNote:$("m-breakeven-note"),steps:$("steps"),stepsList:$("steps-list"),live:$("live-summary"),feedback:$("copy-feedback"),sticky:$("sticky-result")};
+var els={task:$("task"),people:$("people"),volume:$("volume"),durationHours:$("duration-hours"),durationMinutes:$("duration-minutes"),durationEcho:$("duration-echo"),savingField:$("saving-field"),saving:$("saving-pct"),savingValue:$("saving-value"),derived:$("derived"),overrideHours:$("override-hours"),overrideMinutes:$("override-minutes"),hourly:$("hourly"),dontKnow:$("dont-know"),setup:$("setup-cost"),annual:$("annual-cost"),statusBox:$("status-box"),statusText:$("status-text"),hero:$("m-hero"),heroNote:$("m-hero-note"),hours:$("m-hours"),hoursNote:$("m-hours-note"),gross:$("m-gross"),grossNote:$("m-gross-note"),payback:$("m-payback"),paybackNote:$("m-payback-note"),roi:$("m-roi"),roiNote:$("m-roi-note"),half:$("m-half"),halfNote:$("m-half-note"),breakeven:$("m-breakeven"),breakevenNote:$("m-breakeven-note"),steps:$("steps"),stepsList:$("steps-list"),live:$("live-summary"),feedback:$("copy-feedback"),sticky:$("sticky-result")};
 var ilsFmt=new Intl.NumberFormat("he-IL",{style:"currency",currency:"ILS",maximumFractionDigits:0});
 var numFmt=new Intl.NumberFormat("he-IL",{maximumFractionDigits:2});
 function ils(n){return ilsFmt.format(Math.round(n))}
 function num(n){return numFmt.format(n)}
-function radio(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:""}
 function readField(el){var raw=el.value.trim();if(raw==="")return{value:null,invalid:false};var v=Number(raw);if(!isFinite(v)||v<0)return{value:null,invalid:true};return{value:v,invalid:false}}
-function setError(el,invalid,required){var err=$(el.id+"-error");if(!err)return;if(invalid){err.textContent=required?"הזינו מספר חיובי.":"הזינו מספר שאינו שלילי, או השאירו ריק.";err.classList.add("show");el.setAttribute("aria-invalid","true")}else{err.textContent="";err.classList.remove("show");el.removeAttribute("aria-invalid")}}
+function setError(el,invalid,required){var err=$(el.id+"-error");if(!err)return;if(invalid){err.textContent=required?"כתבו מספר גדול מאפס.":"כתבו מספר שאינו שלילי, או השאירו ריק.";err.classList.add("show");el.setAttribute("aria-invalid","true")}else{err.textContent="";err.classList.remove("show");el.removeAttribute("aria-invalid")}}
+function setGroupError(id,show,text){var err=$(id);if(!err)return;err.textContent=show?text:"";err.classList.toggle("show",!!show)}
+function readTime(hoursEl,minutesEl){
+ var h=readField(hoursEl),m=readField(minutesEl);
+ if(h.invalid||m.invalid)return{minutes:null,invalid:true,entered:true};
+ if(h.value===null&&m.value===null)return{minutes:null,invalid:false,entered:false};
+ return{minutes:(h.value||0)*60+(m.value||0),invalid:false,entered:true};
+}
+function formatDuration(totalMinutes){
+ if(totalMinutes===null||!isFinite(totalMinutes))return NO_DATA;
+ var mins=Math.round(totalMinutes);
+ if(mins<=0)return "0 דקות";
+ if(mins<60)return mins===1?"דקה אחת":mins===2?"2 דקות":num(mins)+" דקות";
+ var h=Math.floor(mins/60),m=mins%60;
+ var hourWord=h===1?"שעה":h===2?"שעתיים":num(h)+" שעות";
+ if(m===0)return hourWord;
+ if(m===30)return hourWord+" וחצי";
+ return hourWord+" ו־"+(m===1?"דקה":num(m)+" דקות");
+}
 function setMetric(el,text,tone){el.textContent=text;el.classList.remove("pos","neg");if(tone)el.classList.add(tone)}
 var liveTimer=null;
 function announce(t){clearTimeout(liveTimer);liveTimer=setTimeout(function(){els.live.textContent=t},600)}
 var lastSummary="",lastResult=null;
 function paybackText(months){
- if(!isFinite(months))return NO_DATA;
- if(months<=0.05)return "כמעט מיד";
- if(months<1)return "פחות מחודש";
- var lo=Math.floor(months),hi=Math.ceil(months);
- if(hi-lo===0||months-lo<0.25)return "כ־"+num(Math.round(months*2)/2)+" חודשים";
- return "כ־"+lo+"–"+hi+" חודשים";
+ if(months===null||!isFinite(months))return NO_DATA;
+ if(months>36)return "יותר מ־3 שנים";
+ if(months<=0.5)return "כמעט מיד";
+ var rounded=Math.round(months);
+ if(rounded<=1)return "כ־חודש";
+ if(rounded===12)return "כ־שנה";
+ if(rounded===24)return "כ־שנתיים";
+ return "כ־"+num(rounded)+" חודשים";
 }
 function resetResults(){
- els.heroLabel.textContent="חיסכון שנתי נטו";
- setMetric(els.hero,NO_DATA);els.heroNote.textContent="אחרי עלות הפתרון";
+ setMetric(els.hero,NO_DATA);els.heroNote.textContent="אחרי ששילמתם על הפתרון";
  setMetric(els.hours,NO_DATA);els.hoursNote.textContent="לכל האנשים יחד";
- setMetric(els.gross,NO_DATA);els.grossNote.textContent="שווי הזמן שייחסך";
- setMetric(els.payback,NO_DATA);els.paybackNote.textContent="לפי החיסכון החודשי";
- setMetric(els.roi,NO_DATA);els.roiNote.textContent="בשפה פשוטה, בלי אחוזים מבלבלים";
- setMetric(els.half,NO_DATA);els.halfNote.textContent="בדיקת זהירות";
- setMetric(els.breakeven,NO_DATA);els.breakevenNote.textContent="מעליו לא נשאר חיסכון";
+ setMetric(els.gross,NO_DATA);els.grossNote.textContent="לפני שמשלמים על הפתרון";
+ setMetric(els.payback,NO_DATA);els.paybackNote.textContent="לפי הכסף שתחסכו בכל חודש";
+ setMetric(els.roi,NO_DATA);els.roiNote.textContent="כמה שקלים יחזרו אליכם בשנה הראשונה";
+ setMetric(els.half,NO_DATA);els.halfNote.textContent="נניח שייחסך רק חצי מהזמן שחשבתם";
+ setMetric(els.breakeven,NO_DATA);els.breakevenNote.textContent="אם הפתרון עולה פחות מזה בשנה, אתם מרוויחים";
  els.steps.hidden=true;els.stepsList.innerHTML="";
  els.sticky.textContent="אין נתון עדיין";
  lastSummary="";lastResult=null;
 }
 function compute(){
- var peopleR=readField(els.people),volumeR=readField(els.volume),durationR=readField(els.duration),hourlyR=readField(els.hourly),overrideR=readField(els.override),setupR=readField(els.setup),annualR=readField(els.annual);
+ var peopleR=readField(els.people),volumeR=readField(els.volume),hourlyR=readField(els.hourly),setupR=readField(els.setup),annualR=readField(els.annual);
+ var durationR=readTime(els.durationHours,els.durationMinutes);
+ var overrideR=readTime(els.overrideHours,els.overrideMinutes);
+ var overrideActive=overrideR.entered&&!overrideR.invalid&&overrideR.minutes>0;
+ var overrideZero=overrideR.entered&&!overrideR.invalid&&overrideR.minutes===0;
  setError(els.people,peopleR.invalid||peopleR.value===0,true);
  setError(els.volume,volumeR.invalid||volumeR.value===0,true);
- setError(els.duration,durationR.invalid||durationR.value===0,true);
  setError(els.hourly,hourlyR.invalid||hourlyR.value===0,true);
- setError(els.override,overrideR.invalid,false);
  setError(els.setup,setupR.invalid,false);
  setError(els.annual,annualR.invalid,false);
+ setGroupError("duration-error",durationR.invalid||durationR.minutes===0,"כתבו זמן גדול מאפס, בשעות או בדקות.");
+ setGroupError("override-error",overrideR.invalid||overrideZero,"כתבו זמן גדול מאפס, או השאירו את שני השדות ריקים.");
  var pct=Number(els.saving.value);
  els.savingValue.textContent=pct+"%";
- var freqUnit=radio("freq-unit"),durationUnit=radio("duration-unit");
- $("volume-unit").textContent=freqUnit==="week"?"פעמים / שבוע":"פעמים / חודש";
- $("duration-unit").textContent=durationUnit==="hours"?"שעות":"דקות";
- var durationMinutes=durationR.value===null?null:(durationUnit==="hours"?durationR.value*60:durationR.value);
+ els.saving.disabled=overrideActive;
+ els.savingField.classList.toggle("disabled",overrideActive);
+ var durationMinutes=durationR.minutes;
+ els.durationEcho.textContent=durationMinutes===null||durationMinutes===0?"כתבו כמה זמן זה לוקח היום.":("בכל פעם זה לוקח היום: "+formatDuration(durationMinutes)+".");
  var derivedMinutes=durationMinutes===null?null:durationMinutes*pct/100;
- var savedMinutes=overrideR.value!==null?overrideR.value:derivedMinutes;
- els.derived.textContent=overrideR.value!==null?("משתמשים במספר המדוד שהזנתם: כ־"+num(overrideR.value)+" דקות נחסכות בכל פעם, לכל אדם."):derivedMinutes===null?"הזינו זמן נוכחי כדי לראות כמה דקות ייחסכו בכל פעם.":("לפי "+pct+"%: כ־"+num(derivedMinutes)+" דקות נחסכות בכל פעם, לכל אדם, כולל בדיקה ותיקונים.");
+ var savedMinutes=overrideActive?overrideR.minutes:derivedMinutes;
+ els.derived.textContent=overrideActive?("האחוז כבוי — משתמשים במספר שכתבתם: "+formatDuration(savedMinutes)+" ייחסכו בכל פעם, לכל אדם."):derivedMinutes===null?"כתבו כמה זמן זה לוקח היום, ונראה כמה זמן ייחסך בכל פעם.":("לפי "+pct+"%: בכל פעם ייחסכו "+formatDuration(derivedMinutes)+", לכל אדם, כולל בדיקה ותיקונים.");
  resetResults();
  var missing=[];
  if(peopleR.value===null||peopleR.value===0)missing.push("כמה אנשים");
- if(volumeR.value===null||volumeR.value===0)missing.push("כמה פעמים");
- if(durationR.value===null||durationR.value===0)missing.push("זמן נוכחי");
- if(hourlyR.value===null||hourlyR.value===0)missing.push("שווי שעה");
- var anyInvalid=peopleR.invalid||volumeR.invalid||durationR.invalid||hourlyR.invalid||overrideR.invalid||setupR.invalid||annualR.invalid;
+ if(volumeR.value===null||volumeR.value===0)missing.push("כמה פעמים בחודש");
+ if(durationMinutes===null||durationMinutes===0)missing.push("כמה זמן זה לוקח היום");
+ if(hourlyR.value===null||hourlyR.value===0)missing.push("כמה עולה שעת עבודה");
+ var anyInvalid=peopleR.invalid||volumeR.invalid||durationR.invalid||hourlyR.invalid||overrideR.invalid||overrideZero||setupR.invalid||annualR.invalid;
  if(missing.length||anyInvalid){
   els.statusBox.classList.remove("ok");
-  els.statusText.textContent=anyInvalid?"יש שדה עם ערך לא תקין — תקנו אותו.":("אין נתון עדיין — חסר: "+missing.join(", ")+". לא מנחשים בשבילכם.");
+  els.statusText.textContent=anyInvalid?"יש שדה עם מספר לא תקין — תקנו אותו.":("אין נתון עדיין — חסר: "+missing.join(", ")+". לא מנחשים בשבילכם.");
   announce(els.statusText.textContent);
   return;
  }
  var people=peopleR.value;
- var perMonthPerPerson=freqUnit==="week"?volumeR.value*4.33:volumeR.value;
+ var perMonthPerPerson=volumeR.value;
  var occurrences=people*perMonthPerPerson;
- var hoursPerMonth=occurrences*savedMinutes/60;
+ var savedMinutesPerMonth=occurrences*savedMinutes;
+ var hoursPerMonth=savedMinutesPerMonth/60;
  var monthlyGross=hoursPerMonth*hourlyR.value;
  var annualGross=monthlyGross*12;
  var setup=els.dontKnow.checked?null:(setupR.value||0);
@@ -329,82 +356,77 @@ function compute(){
  var halfNet=hasCosts?halfGross-firstYearCost:null;
  var warnings=[];
  if(people>1000)warnings.push("מספר האנשים גדול מאוד");
- if(perMonthPerPerson>200)warnings.push("התדירות גבוהה מאוד לאדם אחד");
+ if(perMonthPerPerson>200)warnings.push("זה קורה המון פעמים בחודש לאדם אחד");
  if(durationMinutes>24*60)warnings.push("הזמן בכל פעם ארוך מיממה");
- if(savedMinutes>durationMinutes)warnings.push("הדקות שנחסכות גדולות מהזמן הנוכחי");
- if(hoursPerMonth>people*31*24)warnings.push("שעות החיסכון בחודש עולות על שעות היממה");
- if(hourlyR.value>5000)warnings.push("שווי השעה גבוה מאוד");
+ if(savedMinutes>durationMinutes)warnings.push("הזמן שייחסך גדול מהזמן שזה לוקח היום");
+ if(savedMinutesPerMonth>people*31*24*60)warnings.push("הזמן שייחסך בחודש גדול מכל שעות היממה");
+ if(hourlyR.value>5000)warnings.push("מחיר שעת העבודה גבוה מאוד");
  if(annualGross>5000000)warnings.push("התוצאה גדולה באופן חריג");
  var absurd=warnings.length>0;
  var task=els.task.value.trim();
- setMetric(els.hours,num(hoursPerMonth)+" שעות");
- els.hoursNote.textContent="שווה ערך ל־"+num(hoursPerMonth*12)+" שעות בשנה";
+ setMetric(els.hours,formatDuration(savedMinutesPerMonth));
+ els.hoursNote.textContent="זה בערך "+formatDuration(savedMinutesPerMonth*12)+" בשנה, לכל האנשים יחד";
  setMetric(els.gross,ils(annualGross));
- els.grossNote.textContent=task?("עבור: "+task):"שווי הזמן שייחסך";
- setMetric(els.breakeven,ils(annualGross)+" / שנה");
- els.breakevenNote.textContent="עד עלות שנתית כזו עדיין נשאר חיסכון, לפני הקמה חד־פעמית";
+ els.grossNote.textContent=task?("לפני שמשלמים על הפתרון · עבור: "+task):"לפני שמשלמים על הפתרון";
+ setMetric(els.breakeven,ils(annualGross)+" בשנה");
+ els.breakevenNote.textContent="אם הפתרון עולה פחות מזה בשנה, אתם מרוויחים";
  if(hasCosts){
-  els.heroLabel.textContent="חיסכון נטו בשנה הראשונה";
   setMetric(els.hero,ils(netFirstYear),netFirstYear>0?"pos":(netFirstYear<0?"neg":null));
-  els.heroNote.textContent="אחרי הקמה ורישיונות. בשנים הבאות: "+ils(netRecurring)+" נטו בשנה";
-  if(firstYearCost===0){setMetric(els.payback,"מיד");els.paybackNote.textContent="לא הוזנה עלות";setMetric(els.roi,NO_DATA);els.roiNote.textContent="אין עלות לחשב מולה החזר"}
-  else if(monthlyGross<=0){setMetric(els.payback,NO_DATA);els.paybackNote.textContent="אין חיסכון חודשי שיכסה את העלות";setMetric(els.roi,"הפסד");els.roiNote.textContent="העלות לא מתכסה מהחיסכון"}
+  els.heroNote.textContent="אחרי ששילמתם על הפתרון. בשנים הבאות יישארו ביד "+ils(netRecurring)+" בשנה";
+  if(firstYearCost===0){setMetric(els.payback,"מיד");els.paybackNote.textContent="לא כתבתם עלות";setMetric(els.roi,NO_DATA);els.roiNote.textContent="לא כתבתם עלות, אז אי אפשר לחשב"}
+  else if(monthlyGross<=0){setMetric(els.payback,NO_DATA);els.paybackNote.textContent="לא תחסכו כסף בכל חודש";setMetric(els.roi,"יחזרו 0 שקלים","neg");els.roiNote.textContent="הכסף שהשקעתם לא יחזור מהחיסכון"}
   else{
    var months=firstYearCost/monthlyGross;
-   setMetric(els.payback,paybackText(months),months<=12?"pos":null);
-   els.paybackNote.textContent="העלות בשנה הראשונה מתכסה מהחיסכון החודשי";
-   var perShekel=netFirstYear/firstYearCost;
-   setMetric(els.roi,perShekel>=0?("₪"+num(perShekel)+" נטו"):("מינוס ₪"+num(Math.abs(perShekel))),perShekel>0?"pos":(perShekel<0?"neg":null));
-   els.roiNote.textContent="על כל ₪1 עלות בשנה הראשונה, אחרי כיסוי העלות עצמה";
+   setMetric(els.payback,paybackText(months),months<=12?"pos":(months>36?"neg":null));
+   els.paybackNote.textContent=months>36?"יותר מ־3 שנים — כנראה לא משתלם":"לפי הכסף שתחסכו בכל חודש";
+   var perShekel=annualGross/firstYearCost;
+   setMetric(els.roi,perShekel<0.05?"יחזור פחות מעשירית שקל":("יחזרו כ־"+num(Math.round(perShekel*10)/10)+" שקלים"),perShekel>1?"pos":(perShekel<1?"neg":null));
+   els.roiNote.textContent="כולל השקל שהשקעתם. מעל שקל אחד — הרווחתם";
   }
   setMetric(els.half,ils(halfNet),halfNet>0?"pos":(halfNet<0?"neg":null));
-  els.halfNote.textContent="נטו בשנה הראשונה אם ייחסך רק חצי מהזמן";
+  els.halfNote.textContent="נניח שייחסך רק חצי מהזמן שחשבתם. גם אז זה מה שיישאר ביד בשנה הראשונה";
  }else{
-  els.heroLabel.textContent="ערך שנתי לפני עלויות";
-  setMetric(els.hero,ils(annualGross));
-  els.heroNote.textContent="תקציב שנתי מקסימלי משתלם: עד "+ils(annualGross);
-  setMetric(els.payback,NO_DATA);els.paybackNote.textContent="חסרה עלות פתרון — אין נתון";
-  setMetric(els.roi,NO_DATA);els.roiNote.textContent="חסרה עלות פתרון — אין נתון";
-  setMetric(els.half,ils(halfGross));els.halfNote.textContent="ערך שנתי אם ייחסך רק חצי מהזמן, לפני עלויות";
+  setMetric(els.hero,NO_DATA);
+  els.heroNote.textContent="לא כתבתם כמה הפתרון עולה, אז אין נתון. למטה תראו כמה תחסכו לפני עלויות";
+  setMetric(els.payback,NO_DATA);els.paybackNote.textContent="לא כתבתם כמה הפתרון עולה — אין נתון";
+  setMetric(els.roi,NO_DATA);els.roiNote.textContent="לא כתבתם כמה הפתרון עולה — אין נתון";
+  setMetric(els.half,ils(halfGross));els.halfNote.textContent="נניח שייחסך רק חצי מהזמן שחשבתם. זה מה שתחסכו בשנה, לפני שמשלמים על הפתרון";
  }
  els.statusBox.classList.toggle("ok",!absurd);
  if(absurd){
   els.statusText.textContent="שימו לב: "+warnings.join("; ")+". זו כנראה טעות הקלדה — בדקו את המספרים לפני שמסתמכים על התוצאה.";
  }else if(hasCosts){
-  els.statusText.textContent=netFirstYear>0?("לפי ההנחות: תחסכו כ־"+num(hoursPerMonth)+" שעות בחודש, ויישארו "+ils(netFirstYear)+" נטו בשנה הראשונה. שווה בדיקת פיילוט קטנה ומדודה."):netFirstYear<0?"במספרים האלה העלות גבוהה מהחיסכון בשנה הראשונה — אולי תהליך אחר צריך להיות ראשון בתור.":"נקודת איזון בשנה הראשונה: החיסכון שווה לעלות.";
+  els.statusText.textContent=netFirstYear>0?("לפי מה שכתבתם: תחסכו "+formatDuration(savedMinutesPerMonth)+" בחודש, ויישארו לכם ביד "+ils(netFirstYear)+" בשנה הראשונה. שווה לנסות בקטן ולמדוד."):netFirstYear<0?"במספרים האלה תשלמו יותר ממה שתחסכו בשנה הראשונה — אולי תהליך אחר צריך להיות ראשון בתור.":"בשנה הראשונה תחסכו בדיוק כמה שתשלמו.";
  }else{
-  els.statusText.textContent="לפי ההנחות: תחסכו כ־"+num(hoursPerMonth)+" שעות בחודש, בשווי "+ils(annualGross)+" בשנה לפני עלויות. פתרון שיעלה פחות מזה בשנה עדיין ישאיר חיסכון.";
+  els.statusText.textContent="לפי מה שכתבתם: תחסכו "+formatDuration(savedMinutesPerMonth)+" בחודש, שהם "+ils(annualGross)+" בשנה לפני שמשלמים על הפתרון. אם הפתרון עולה פחות מזה בשנה, אתם מרוויחים.";
  }
- els.sticky.textContent=hasCosts?("נטו שנה ראשונה: "+ils(netFirstYear)+" · "+num(hoursPerMonth)+" שעות/חודש"):("ערך שנתי: "+ils(annualGross)+" · "+num(hoursPerMonth)+" שעות/חודש");
+ els.sticky.textContent=hasCosts?("יישאר ביד בשנה הראשונה: "+ils(netFirstYear)+" · תחסכו "+formatDuration(savedMinutesPerMonth)+" בחודש"):("תחסכו "+ils(annualGross)+" בשנה לפני עלויות · "+formatDuration(savedMinutesPerMonth)+" בחודש");
  var steps=[
-  "אנשים: "+num(people)+" · תדירות לאדם: "+num(volumeR.value)+" "+(freqUnit==="week"?"בשבוע = "+num(perMonthPerPerson)+" בחודש":"בחודש"),
-  "זמן נוכחי בכל פעם: "+num(durationMinutes)+" דקות",
-  overrideR.value!==null?("זמן שנחסך לפי המספר המדוד: "+num(savedMinutes)+" דקות"):("חיסכון צפוי "+pct+"%: "+num(savedMinutes)+" דקות בכל פעם"),
-  "בחודש: "+num(occurrences)+" פעמים × "+num(savedMinutes)+" דקות = "+num(hoursPerMonth)+" שעות",
-  "ערך חודשי: "+num(hoursPerMonth)+" שעות × "+ils(hourlyR.value)+" = "+ils(monthlyGross),
-  "ערך שנתי לפני עלויות: "+ils(monthlyGross)+" × 12 = "+ils(annualGross)
+  "אנשים: "+num(people)+" · כל אדם עושה זאת "+num(perMonthPerPerson)+" פעמים בחודש",
+  "היום זה לוקח בכל פעם: "+formatDuration(durationMinutes),
+  overrideActive?("לפי המספר שכתבתם, בכל פעם ייחסכו: "+formatDuration(savedMinutes)):("אם ייחסכו "+pct+"% מהזמן, בכל פעם ייחסכו: "+formatDuration(savedMinutes)),
+  "בחודש: "+num(occurrences)+" פעמים × "+formatDuration(savedMinutes)+" = "+formatDuration(savedMinutesPerMonth),
+  "חיסכון בחודש: "+formatDuration(savedMinutesPerMonth)+" × "+ils(hourlyR.value)+" לשעה = "+ils(monthlyGross),
+  "כמה כסף תחסכו בשנה, לפני שמשלמים על הפתרון: "+ils(monthlyGross)+" × 12 = "+ils(annualGross)
  ];
  if(hasCosts){
-  steps.push("עלות שנה ראשונה: הקמה "+ils(setup)+" + רישיונות "+ils(annual)+" = "+ils(firstYearCost));
-  steps.push("נטו שנה ראשונה: "+ils(annualGross)+" − "+ils(firstYearCost)+" = "+ils(netFirstYear));
-  steps.push("אם החיסכון יהיה חצי: "+ils(halfGross)+" − "+ils(firstYearCost)+" = "+ils(halfNet)+" נטו");
+  steps.push("מה שתשלמו בשנה הראשונה: הקמה "+ils(setup)+" + רישיונות "+ils(annual)+" = "+ils(firstYearCost));
+  steps.push("מה נשאר ביד בשנה הראשונה: "+ils(annualGross)+" − "+ils(firstYearCost)+" = "+ils(netFirstYear));
+  steps.push("ואם טעינו והחיסכון קטן בחצי: "+ils(halfGross)+" − "+ils(firstYearCost)+" = "+ils(halfNet)+" יישארו ביד");
  }else{
-  steps.push("עלות פתרון: אין נתון. תקציב שנתי מקסימלי משתלם: "+ils(annualGross));
-  steps.push("אם החיסכון יהיה חצי: "+ils(halfGross)+" בשנה לפני עלויות");
+  steps.push("כמה הפתרון עולה: אין נתון. עד כמה כדאי לשלם בשנה? עד "+ils(annualGross));
+  steps.push("ואם טעינו והחיסכון קטן בחצי: תחסכו "+ils(halfGross)+" בשנה, לפני שמשלמים על הפתרון");
  }
  els.stepsList.innerHTML="";
  steps.forEach(function(s){var li=document.createElement("li");li.textContent=s;els.stepsList.appendChild(li)});
  els.steps.hidden=false;
- lastResult={task:task,people:people,freqValue:volumeR.value,freqUnit:freqUnit,perMonthPerPerson:perMonthPerPerson,durationMinutes:durationMinutes,pct:pct,override:overrideR.value,savedMinutes:savedMinutes,hourly:hourlyR.value,setup:hasCosts?setup:null,annual:hasCosts?annual:null,hoursPerMonth:hoursPerMonth,annualGross:annualGross,netFirstYear:netFirstYear,netRecurring:netRecurring,halfNet:halfNet,halfGross:halfGross,breakeven:annualGross,paybackMonths:hasCosts&&monthlyGross>0?firstYearCost/monthlyGross:null,absurd:absurd,warnings:warnings,status:els.statusText.textContent};
- lastSummary=["מחשבון החזר השקעה"+(task?" — "+task:""),"אנשים: "+num(people),"תדירות לאדם: "+num(volumeR.value)+" "+(freqUnit==="week"?"בשבוע":"בחודש"),"זמן נוכחי: "+num(durationMinutes)+" דקות","חיסכון צפוי: "+(overrideR.value!==null?num(savedMinutes)+" דקות (מספר מדוד)":pct+"% = "+num(savedMinutes)+" דקות"),"שווי שעה: "+ils(hourlyR.value),"שעות שנחסכות בחודש: "+num(hoursPerMonth),"ערך שנתי לפני עלויות: "+ils(annualGross),hasCosts?("נטו שנה ראשונה: "+ils(netFirstYear)):"עלות פתרון: אין נתון","תקציב שנתי מקסימלי משתלם: "+ils(annualGross)].join("\n");
+ lastResult={task:task,people:people,freqValue:perMonthPerPerson,durationMinutes:durationMinutes,pct:pct,override:overrideActive?savedMinutes:null,savedMinutes:savedMinutes,hourly:hourlyR.value,setup:hasCosts?setup:null,annual:hasCosts?annual:null,hoursPerMonth:hoursPerMonth,savedMinutesPerMonth:savedMinutesPerMonth,annualGross:annualGross,netFirstYear:netFirstYear,netRecurring:netRecurring,halfNet:halfNet,halfGross:halfGross,breakeven:annualGross,paybackMonths:hasCosts&&monthlyGross>0?firstYearCost/monthlyGross:null,absurd:absurd,warnings:warnings,status:els.statusText.textContent};
+ lastSummary=["כמה כסף תחסכו"+(task?" — "+task:""),"אנשים: "+num(people),"כל אדם עושה זאת: "+num(perMonthPerPerson)+" פעמים בחודש","היום זה לוקח בכל פעם: "+formatDuration(durationMinutes),"בכל פעם ייחסכו: "+formatDuration(savedMinutes)+(overrideActive?" (מספר שמדדתם)":" ("+pct+"% מהזמן)"),"מחיר שעת עבודה: "+ils(hourlyR.value),"זמן שייחסך בחודש: "+formatDuration(savedMinutesPerMonth),"כמה כסף תחסכו בשנה לפני עלויות: "+ils(annualGross),hasCosts?("מה נשאר ביד בשנה הראשונה: "+ils(netFirstYear)):"כמה הפתרון עולה: אין נתון","עד כמה כדאי לשלם בשנה: עד "+ils(annualGross)].join("\n");
  logCalculation({people:people,perMonthPerPerson:Math.round(perMonthPerPerson*100)/100,durationMinutes:durationMinutes,savingPct:pct,minutesSaved:Math.round(savedMinutes*100)/100,hourlyCost:hourlyR.value,setupCost:hasCosts?setup:null,annualCost:hasCosts?annual:null,hoursPerMonth:Math.round(hoursPerMonth*100)/100,annualGross:Math.round(annualGross),annualNet:hasCosts?Math.round(netFirstYear):null});
  announce(els.statusText.textContent);
 }
-[els.task,els.people,els.volume,els.duration,els.saving,els.override,els.hourly,els.setup,els.annual].forEach(function(el){
+[els.task,els.people,els.volume,els.durationHours,els.durationMinutes,els.saving,els.overrideHours,els.overrideMinutes,els.hourly,els.setup,els.annual].forEach(function(el){
  el.addEventListener("input",function(){els.feedback.textContent="";compute()});
-});
-document.querySelectorAll('input[name="freq-unit"],input[name="duration-unit"]').forEach(function(el){
- el.addEventListener("change",function(){els.feedback.textContent="";compute()});
 });
 els.dontKnow.addEventListener("change",function(){
  els.setup.disabled=els.dontKnow.checked;
@@ -412,28 +434,29 @@ els.dontKnow.addEventListener("change",function(){
  els.feedback.textContent="";
  compute();
 });
+function setTime(hoursEl,minutesEl,totalMinutes){
+ var h=Math.floor(totalMinutes/60),m=Math.round(totalMinutes-h*60);
+ hoursEl.value=h?String(h):"";
+ minutesEl.value=m?String(m):(h?"":"0");
+}
 $("example-btn").addEventListener("click",function(){
  els.task.value="דוח שבועי";
  els.people.value="1";
- document.querySelector('input[name="freq-unit"][value="week"]').checked=true;
- els.volume.value="1";
- document.querySelector('input[name="duration-unit"][value="minutes"]').checked=true;
- els.duration.value="120";
+ els.volume.value="4.33";
+ setTime(els.durationHours,els.durationMinutes,120);
  els.saving.value="30";
- els.override.value="120";
+ setTime(els.overrideHours,els.overrideMinutes,120);
  els.hourly.value="160";
  els.dontKnow.checked=false;els.setup.disabled=false;els.annual.disabled=false;
  els.setup.value="";els.annual.value="";
- els.feedback.textContent="נטענה הדוגמה: אדם אחד, דוח שבועי של שעתיים שכולו נחסך, 160 ₪ לשעה. עלות פתרון לא הוזנה — אין נתון.";
+ els.feedback.textContent="נטענה הדוגמה: אדם אחד, דוח של שעתיים פעם בשבוע, וכל השעתיים נחסכות. מחיר שעת עבודה 160 ₪. לא כתבנו כמה פתרון עולה — אין נתון.";
  logEvent("example_loaded",{});
  compute();
  $("results-title").scrollIntoView({block:"nearest"});
 });
 $("clear-btn").addEventListener("click",function(){
- [els.task,els.volume,els.duration,els.override,els.hourly,els.setup,els.annual].forEach(function(el){el.value=""});
+ [els.task,els.volume,els.durationHours,els.durationMinutes,els.overrideHours,els.overrideMinutes,els.hourly,els.setup,els.annual].forEach(function(el){el.value=""});
  els.people.value="1";els.saving.value="30";
- document.querySelector('input[name="freq-unit"][value="week"]').checked=true;
- document.querySelector('input[name="duration-unit"][value="minutes"]').checked=true;
  els.dontKnow.checked=false;els.setup.disabled=false;els.annual.disabled=false;
  els.feedback.textContent="";
  logEvent("clear",{});
@@ -478,17 +501,17 @@ function drawRecommendation(){
  heading("התהליך שנבדק");
  para(r.task||"תהליך חוזר שלא צוין בשם",38,"700");
  heading("ההנחות");
- para(r.people+" אנשים · "+num(r.freqValue)+" פעמים "+(r.freqUnit==="week"?"בשבוע":"בחודש")+" לאדם · "+num(r.durationMinutes)+" דקות בכל פעם היום",34);
- para(r.override!==null?("חיסכון מדוד: "+num(r.savedMinutes)+" דקות בכל פעם"):("חיסכון צפוי זהיר: "+r.pct+"%, כ־"+num(r.savedMinutes)+" דקות בכל פעם, כולל בדיקה ותיקונים"),34);
- para("שווי שעה: "+ils(r.hourly)+(r.setup===null?" · עלות פתרון: אין נתון":(" · הקמה: "+ils(r.setup)+" · רישיונות לשנה: "+ils(r.annual))),34);
+ para(r.people+" אנשים · כל אדם עושה זאת "+num(r.freqValue)+" פעמים בחודש · היום זה לוקח "+formatDuration(r.durationMinutes)+" בכל פעם",34);
+ para(r.override!==null?("לפי מספר שמדדתם, בכל פעם ייחסכו "+formatDuration(r.savedMinutes)+"."):("אם ייחסכו "+r.pct+"% מהזמן, בכל פעם ייחסכו "+formatDuration(r.savedMinutes)+", כולל בדיקה ותיקונים."),34);
+ para("מחיר שעת עבודה: "+ils(r.hourly)+(r.setup===null?" · כמה הפתרון עולה: אין נתון":(" · הקמה: "+ils(r.setup)+" · רישיונות לשנה: "+ils(r.annual))),34);
  heading("התוצאה");
  ctx.fillStyle="#dcebee";if(ctx.roundRect){ctx.beginPath();ctx.roundRect(100,y-42,1040,190,24);ctx.fill()}else ctx.fillRect(100,y-42,1040,190);
  ctx.fillStyle="#081c28";ctx.font="800 54px Assistant, Arial, sans-serif";
- var heroText=r.netFirstYear!==null?("נטו בשנה הראשונה: "+ils(r.netFirstYear)):("ערך שנתי לפני עלויות: "+ils(r.annualGross));
+ var heroText=r.netFirstYear!==null?("מה נשאר ביד בשנה הראשונה: "+ils(r.netFirstYear)):("כמה כסף תחסכו בשנה: "+ils(r.annualGross));
  wrapText(ctx,heroText,980).forEach(function(line){ctx.fillText(line,1100,y+28);y+=72});
  y+=92;
- para("שעות שייחסכו: כ־"+num(r.hoursPerMonth)+" בחודש · ערך שנתי לפני עלויות: "+ils(r.annualGross),34,"700");
- para(r.netFirstYear!==null?("אם החיסכון יהיה חצי: "+ils(r.halfNet)+" נטו בשנה הראשונה. העלות מתכסה תוך "+paybackText(r.paybackMonths)+"."):("אם החיסכון יהיה חצי: "+ils(r.halfGross)+" בשנה לפני עלויות. תקציב שנתי מקסימלי משתלם: עד "+ils(r.breakeven)+"."),34);
+ para("זמן שייחסך: "+formatDuration(r.savedMinutesPerMonth)+" בחודש · כמה כסף תחסכו בשנה, לפני עלויות: "+ils(r.annualGross),34,"700");
+ para(r.netFirstYear!==null?("ואם טעינו והחיסכון קטן בחצי? נניח שייחסך רק חצי מהזמן שחשבתם. גם אז יישארו ביד "+ils(r.halfNet)+" בשנה הראשונה. הכסף שהשקעתם יחזור תוך "+paybackText(r.paybackMonths)+"."):("ואם טעינו והחיסכון קטן בחצי? נניח שייחסך רק חצי מהזמן שחשבתם. גם אז תחסכו "+ils(r.halfGross)+" בשנה, לפני עלויות. עד כמה כדאי לשלם בשנה? עד "+ils(r.breakeven)+"."),34);
  if(r.absurd)para("שימו לב: חלק מהמספרים חריגים וייתכן שזו טעות הקלדה. יש לבדוק לפני החלטה.",32,"700","#a4261f");
  heading("הצעד הבא המומלץ");
  para("פיילוט קטן ומדוד על תהליך אחד: כלי אחד, צוות אחד, מדידת זמן לפני ואחרי. זו הערכה ראשונית, לא הבטחת חיסכון.",34);
