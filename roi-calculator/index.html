@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="מחשבון ROI גס להערכת החיסכון מתהליך חוזר בעזרת AI: נפח חודשי, זמן שנחסך, עלות שעה ועלות שנתית.">
+<link rel="icon" href="data:,">
+<title>מחשבון ROI — כמה עולה התהליך החוזר?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2239; --navy-2:#102f4c; --teal:#0b6e6b; --teal-bright:#12a5a0;
+    --bg:#eef4f5; --surface:#ffffff; --surface-2:#e6f0f1; --ink:#10242f; --muted:#425c68;
+    --line:#c4d6da; --accent-ink:#ffffff; --warn-bg:#fff4d6; --warn-ink:#5c4300;
+    --good:#0b6e4f; --bad:#a4261f; --focus:#b25e00; --shadow:0 18px 45px rgba(11,34,57,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --navy:#071827; --navy-2:#0d2a42; --teal:#2dd4bf; --teal-bright:#5eead4;
+      --bg:#08161f; --surface:#0e2431; --surface-2:#12303f; --ink:#edf7f7; --muted:#b9cfd4;
+      --line:#2a4a57; --accent-ink:#04211f; --warn-bg:#3a2f0d; --warn-ink:#ffe9a8;
+      --good:#5eead4; --bad:#fca5a5; --focus:#fbbf24; --shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    font-size:18px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .skip{position:absolute; inset-inline-start:16px; top:-80px; z-index:10; background:var(--navy); color:#fff;
+    padding:12px 18px; border-radius:0 0 12px 12px; font-weight:700}
+  .skip:focus{top:0}
+  a{color:var(--teal); text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px 56px}
+
+  header.hero{
+    background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 62%,#0a4f52 130%);
+    color:#fff; padding:44px 20px 52px; margin-bottom:-28px;
+  }
+  .hero-inner{max-width:1120px; margin:0 auto}
+  .hero h1{font-size:clamp(2rem,5.5vw,3.4rem); line-height:1.12; margin:0 0 14px; font-weight:800; max-width:16ch}
+  .hero h1 .hl{color:#5eead4}
+  .hero p{margin:0; font-size:clamp(1.05rem,2.4vw,1.3rem); color:#d7e8ec; max-width:58ch}
+  .formula{
+    margin-top:26px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.28);
+    border-radius:14px; padding:16px 20px; max-width:760px;
+  }
+  .formula .f-label{font-weight:700; color:#9fe8e2; margin:0 0 4px; font-size:1rem}
+  .formula .f-body{margin:0; font-size:1.12rem; font-weight:600}
+  .formula bdi{white-space:nowrap}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; position:relative}
+  @media (max-width:860px){ .grid{grid-template-columns:1fr} }
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:28px}
+  @media (max-width:520px){ .card{padding:22px 18px} }
+  .card h2{margin:0 0 6px; font-size:1.55rem; line-height:1.25}
+  .card .sub{margin:0 0 22px; color:var(--muted)}
+
+  .field{margin-bottom:20px}
+  label{display:block; font-weight:700; margin-bottom:6px}
+  label .req{color:var(--bad); font-weight:800}
+  label .opt{color:var(--muted); font-weight:600; font-size:.92em}
+  .hint{margin:0 0 8px; color:var(--muted); font-size:.96rem}
+  .input-row{display:flex; align-items:stretch; gap:0}
+  input[type="text"],input[type="number"]{
+    width:100%; min-height:52px; padding:10px 14px; font:inherit; font-size:1.12rem;
+    color:var(--ink); background:var(--surface); border:2px solid var(--line); border-radius:12px;
+  }
+  input[type="number"]{direction:ltr; text-align:right; font-variant-numeric:tabular-nums}
+  input::placeholder{color:var(--muted); opacity:1}
+  input:focus{border-color:var(--teal)}
+  input[aria-invalid="true"]{border-color:var(--bad)}
+  .unit{align-self:center; padding-inline-start:10px; color:var(--muted); font-weight:600; white-space:nowrap}
+  .error{margin:6px 0 0; color:var(--bad); font-weight:700; display:none}
+  .error.show{display:block}
+
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+  button,.btn-link{
+    font:inherit; font-weight:700; min-height:48px; padding:10px 20px; border-radius:12px;
+    border:2px solid var(--teal); cursor:pointer; text-decoration:none; display:inline-flex;
+    align-items:center; justify-content:center; gap:8px; transition:background .15s,color .15s;
+  }
+  button.primary{background:var(--teal); color:var(--accent-ink)}
+  button.primary:hover{background:var(--navy); border-color:var(--navy); color:#fff}
+  button.ghost{background:transparent; color:var(--teal)}
+  button.ghost:hover{background:var(--surface-2)}
+  @media (prefers-color-scheme: dark){
+    button.primary:hover{background:var(--teal-bright); border-color:var(--teal-bright); color:#04211f}
+  }
+
+  .results{position:sticky; top:20px}
+  @media (max-width:860px){ .results{position:static} }
+  .status{
+    border-radius:14px; padding:14px 18px; margin-bottom:20px; font-weight:600;
+    background:var(--warn-bg); color:var(--warn-ink); border:1px solid currentColor;
+  }
+  .status.ok{background:var(--surface-2); color:var(--ink); border-color:var(--line)}
+  .status p{margin:0}
+  .metrics{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:420px){ .metrics{grid-template-columns:1fr} }
+  .metric{background:var(--surface-2); border:1px solid var(--line); border-radius:16px; padding:16px 18px}
+  .metric .m-label{margin:0 0 2px; color:var(--muted); font-weight:700; font-size:.98rem}
+  .metric .m-value{margin:0; font-size:1.65rem; font-weight:800; line-height:1.2; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+  .metric .m-note{margin:4px 0 0; color:var(--muted); font-size:.92rem}
+  .metric.hero-metric{grid-column:1/-1; background:var(--navy); border-color:var(--navy); color:#fff}
+  .metric.hero-metric .m-label{color:#9fe8e2}
+  .metric.hero-metric .m-value{font-size:2.3rem; color:#fff}
+  .metric.hero-metric .m-note{color:#cfe3e8}
+  .m-value.pos{color:var(--good)} .m-value.neg{color:var(--bad)}
+  .metric.hero-metric .m-value.neg{color:#fca5a5}
+
+  .bars{margin-top:22px; display:none}
+  .bars.show{display:block}
+  .bars h3{margin:0 0 12px; font-size:1.1rem}
+  .bar-row{margin-bottom:12px}
+  .bar-row .bar-label{display:flex; justify-content:space-between; gap:12px; font-weight:600; margin-bottom:4px; flex-wrap:wrap}
+  .bar-track{height:18px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; overflow:hidden}
+  .bar-fill{height:100%; border-radius:999px; width:0; transition:width .35s ease}
+  .bar-fill.gross{background:var(--teal-bright)}
+  .bar-fill.cost{background:#e08a00}
+  @media (prefers-color-scheme: light){ .bar-fill.gross{background:var(--teal)} }
+
+  .steps{margin-top:24px; border-top:1px solid var(--line); padding-top:18px}
+  .steps h3{margin:0 0 10px; font-size:1.1rem}
+  .steps ol{margin:0; padding-inline-start:22px; color:var(--muted)}
+  .steps li{margin-bottom:6px}
+  .steps bdi{color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums}
+
+  section.info{margin-top:36px}
+  .info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  @media (max-width:860px){ .info-grid{grid-template-columns:1fr} }
+  .info-card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px}
+  .info-card h3{margin:0 0 8px; font-size:1.2rem}
+  .info-card p,.info-card li{color:var(--muted)}
+  .info-card p{margin:0}
+  .info-card ul{margin:0; padding-inline-start:20px}
+  .info-card li{margin-bottom:6px}
+
+  .cta{
+    margin-top:36px; background:linear-gradient(150deg,var(--navy),#0a4f52); color:#fff;
+    border-radius:20px; padding:34px 28px; display:flex; flex-wrap:wrap; gap:20px;
+    align-items:center; justify-content:space-between;
+  }
+  .cta h2{margin:0 0 6px; font-size:1.6rem}
+  .cta p{margin:0; color:#d7e8ec; max-width:52ch}
+  .cta .btn-link{background:#5eead4; border-color:#5eead4; color:#04211f; font-size:1.08rem; padding:12px 26px}
+  .cta .btn-link:hover{background:#fff; border-color:#fff}
+  footer{margin-top:30px; color:var(--muted); font-size:.95rem; text-align:center}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+  @media print{
+    header.hero{margin-bottom:0} .btn-row,.cta,.skip{display:none}
+    .card{box-shadow:none} .results{position:static}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">דילוג למחשבון</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>כמה עולה לכם <span class="hl">התהליך החוזר</span> הזה?</h1>
+    <p>דוח שבועי, מענה חוזר, סיכום פגישות — תהליך קטן שחוזר על עצמו יכול לעלות הרבה יותר ממה שנדמה. הזינו שלושה מספרים וקבלו הערכת ROI גסה, בלי לנחש בשבילכם: מה שלא הזנתם יסומן ״אין נתון״.</p>
+    <div class="formula">
+      <p class="f-label">הנוסחה (Rough ROI)</p>
+      <p class="f-body">נפח חודשי × זמן שנחסך בשעות × עלות שעה × <bdi>12</bdi> − עלות שנתית</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="calculator">
+  <div class="grid">
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">המספרים שלכם</h2>
+      <p class="sub">שדות עם <span aria-hidden="true">*</span> הם חובה לחישוב. התוצאה מתעדכנת תוך כדי הקלדה.</p>
+
+      <form id="roi-form" novalidate>
+        <div class="field">
+          <label for="task">שם התהליך <span class="opt">(לא חובה)</span></label>
+          <p class="hint" id="task-hint">למשל: דוח שבועי, סיכום פגישות, מענה לפניות חוזרות.</p>
+          <input type="text" id="task" name="task" autocomplete="off" aria-describedby="task-hint" placeholder="למשל: דוח שבועי">
+        </div>
+
+        <div class="field">
+          <label for="volume">כמה פעמים בחודש התהליך קורה? <span class="req" aria-hidden="true">*</span></label>
+          <p class="hint" id="volume-hint">תהליך שבועי הוא בערך 4.33 פעמים בחודש. יומי (ימי עבודה) — בערך 21.</p>
+          <div class="input-row">
+            <input type="number" id="volume" name="volume" inputmode="decimal" min="0" step="any"
+                   required aria-required="true" aria-describedby="volume-hint volume-error" placeholder="למשל 4.33">
+            <span class="unit" aria-hidden="true">פעמים / חודש</span>
+          </div>
+          <p class="error" id="volume-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="minutes">כמה דקות נחסכות בכל פעם? <span class="req" aria-hidden="true">*</span></label>
+          <p class="hint" id="minutes-hint">רק הזמן שבאמת נעלם בעזרת AI או אוטומציה — לא כל זמן התהליך.</p>
+          <div class="input-row">
+            <input type="number" id="minutes" name="minutes" inputmode="decimal" min="0" step="any"
+                   required aria-required="true" aria-describedby="minutes-hint minutes-error" placeholder="למשל 120">
+            <span class="unit" aria-hidden="true">דקות</span>
+          </div>
+          <p class="error" id="minutes-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="hourly">עלות שעת עבודה (₪) <span class="req" aria-hidden="true">*</span></label>
+          <p class="hint" id="hourly-hint">עלות מעביד מלאה לשעה של מי שעושה את התהליך היום.</p>
+          <div class="input-row">
+            <input type="number" id="hourly" name="hourly" inputmode="decimal" min="0" step="any"
+                   required aria-required="true" aria-describedby="hourly-hint hourly-error" placeholder="למשל 160">
+            <span class="unit" aria-hidden="true">₪ / שעה</span>
+          </div>
+          <p class="error" id="hourly-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="annual">עלות שנתית של הפתרון (₪) <span class="opt">(לא חובה)</span></label>
+          <p class="hint" id="annual-hint">רישיונות, כלים, הטמעה והדרכה — סך הכול לשנה. בלי זה נחשב רק את החיסכון הגולמי.</p>
+          <div class="input-row">
+            <input type="number" id="annual" name="annual" inputmode="decimal" min="0" step="any"
+                   aria-describedby="annual-hint annual-error" placeholder="למשל 6000">
+            <span class="unit" aria-hidden="true">₪ / שנה</span>
+          </div>
+          <p class="error" id="annual-error" role="alert"></p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="primary" id="example-btn">טעינת דוגמת הדוח השבועי</button>
+          <button type="button" class="ghost" id="clear-btn">ניקוי</button>
+          <button type="button" class="ghost" id="copy-btn">העתקת סיכום</button>
+          <button type="button" class="ghost" id="download-log-btn">הורדת לוג שימוש</button>
+        </div>
+        <p class="hint" id="copy-feedback" role="status" style="margin-top:12px"></p>
+      </form>
+    </section>
+
+    <section class="card results" aria-labelledby="results-title">
+      <h2 id="results-title">התוצאה</h2>
+      <p class="sub" id="results-sub">הערכה גסה לתכנון — לא הבטחת חיסכון.</p>
+
+      <div class="status" id="status-box">
+        <p id="status-text">אין נתון עדיין — הזינו נפח חודשי, דקות שנחסכות ועלות שעה, או טענו את הדוגמה.</p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric hero-metric">
+          <p class="m-label" id="gross-label">חיסכון שנתי גולמי</p>
+          <p class="m-value" id="m-gross">אין נתון</p>
+          <p class="m-note" id="m-gross-note">לפני ניכוי עלות הפתרון</p>
+        </div>
+        <div class="metric">
+          <p class="m-label">שעות שנחסכות בחודש</p>
+          <p class="m-value" id="m-hours">אין נתון</p>
+          <p class="m-note" id="m-hours-note">נפח × זמן שנחסך</p>
+        </div>
+        <div class="metric">
+          <p class="m-label">חיסכון שנתי נטו</p>
+          <p class="m-value" id="m-net">אין נתון</p>
+          <p class="m-note" id="m-net-note">גולמי פחות עלות שנתית</p>
+        </div>
+        <div class="metric">
+          <p class="m-label">החזר השקעה (Payback)</p>
+          <p class="m-value" id="m-payback">אין נתון</p>
+          <p class="m-note" id="m-payback-note">תוך כמה חודשים העלות מתכסה</p>
+        </div>
+        <div class="metric">
+          <p class="m-label">ROI שנתי</p>
+          <p class="m-value" id="m-roi">אין נתון</p>
+          <p class="m-note" id="m-roi-note">נטו חלקי עלות שנתית</p>
+        </div>
+      </div>
+
+      <div class="bars" id="bars" aria-hidden="true">
+        <h3>גולמי מול עלות</h3>
+        <div class="bar-row">
+          <div class="bar-label"><span>חיסכון שנתי גולמי</span><span id="bar-gross-val"></span></div>
+          <div class="bar-track"><div class="bar-fill gross" id="bar-gross"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>עלות שנתית</span><span id="bar-cost-val"></span></div>
+          <div class="bar-track"><div class="bar-fill cost" id="bar-cost"></div></div>
+        </div>
+      </div>
+
+      <div class="steps" id="steps" hidden>
+        <h3>איך הגענו למספר</h3>
+        <ol id="steps-list"></ol>
+      </div>
+
+      <p class="sr-only" aria-live="polite" id="live-summary"></p>
+    </section>
+  </div>
+
+  <section class="info" aria-labelledby="how-title">
+    <h2 id="how-title" class="sr-only">איך להשתמש במחשבון נכון</h2>
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>הדוגמה: הדוח השבועי</h3>
+        <p>עובד אחד מבזבז שעתיים בכל יום ראשון על דוח. זה <bdi>4.33</bdi> פעמים בחודש × <bdi>120</bdi> דקות × <bdi>160 ₪</b> לשעה × <bdi>12</bdi> — כ־<bdi>16,627 ₪</b> בשנה, לפני עלות הפתרון. עכשיו תחשבו מה קורה בצוות של שלושה.</p>
+      </article>
+      <article class="info-card">
+        <h3>איך לא לנפח את המספר</h3>
+        <ul>
+          <li>ספרו רק דקות שבאמת נעלמות, לא את כל התהליך.</li>
+          <li>השתמשו בעלות שעה אמיתית, לא במשכורת חלקי שעות.</li>
+          <li>הכניסו לעלות השנתית גם הדרכה וזמן הטמעה.</li>
+          <li>אם אין מספר — השאירו ריק. ״אין נתון״ עדיף מניחוש.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h3>מה עושים עם התוצאה</h3>
+        <p>אם החיסכון הגולמי קטן מהעלות — התהליך הזה לא הראשון בתור. אם ההחזר מגיע תוך חודשים ספורים, זה מועמד טוב לפיילוט קטן: כלי אחד, צוות אחד, מדידה אחרי חודש.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">רוצים לבדוק את זה על תהליך אמיתי מהצוות שלכם?</h2>
+      <p>בשיחה קצרה נמפה תהליך אחד חוזר, נשים עליו מספרים אמיתיים ונראה אם יש שם ROI — בלי התחייבות ובלי למכור לכם כלי שאתם לא צריכים.</p>
+    </div>
+    <a class="btn-link" id="cta-link" href="https://calendly.com/yehonatan-digital/30min" target="_blank" rel="noopener">קביעת שיחת ייעוץ ללא עלות</a>
+  </section>
+
+  <footer>
+    <p>מחשבון Rough ROI להערכה ראשונית בלבד. אירועי שימוש (בלי שם התהליך) נשמרים בלוג מקומי בדפדפן שלכם וניתנים להורדה.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var NO_DATA = "אין נתון";
+
+  // ---- Usage logs -------------------------------------------------------
+  // Events are kept in a local log (localStorage, capped) and can be
+  // downloaded as JSON. If the host page sets
+  // window.ROI_CALCULATOR_LOG_ENDPOINT to a URL, each event is also sent
+  // there (sendBeacon / fetch keepalive). The free-text task name is
+  // never logged; only numeric inputs and results.
+  var LOG_KEY = "roi-calculator-usage-log-v1";
+  var LOG_CAP = 500;
+  function readLog(){
+    try {
+      var raw = window.localStorage.getItem(LOG_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch(e){ return []; }
+  }
+  function logEvent(type, data){
+    var entry = { ts: new Date().toISOString(), type: type };
+    if (data){ for (var k in data){ if (Object.prototype.hasOwnProperty.call(data, k)) entry[k] = data[k]; } }
+    try {
+      var log = readLog();
+      log.push(entry);
+      if (log.length > LOG_CAP) log = log.slice(log.length - LOG_CAP);
+      window.localStorage.setItem(LOG_KEY, JSON.stringify(log));
+    } catch(e){ /* storage unavailable (private mode etc.) — logging is best-effort */ }
+    var endpoint = window.ROI_CALCULATOR_LOG_ENDPOINT;
+    if (endpoint){
+      try {
+        var payload = JSON.stringify(entry);
+        if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }))){
+          return;
+        }
+        fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(function(){});
+      } catch(e){ /* ignore */ }
+    }
+  }
+  var lastCalcSignature = "";
+  var calcLogTimer = null;
+  function logCalculation(data){
+    var signature = JSON.stringify(data);
+    if (signature === lastCalcSignature) return;
+    clearTimeout(calcLogTimer);
+    calcLogTimer = setTimeout(function(){
+      lastCalcSignature = signature;
+      logEvent("calculation", data);
+    }, 1500);
+  }
+  var els = {
+    task: document.getElementById("task"),
+    volume: document.getElementById("volume"),
+    minutes: document.getElementById("minutes"),
+    hourly: document.getElementById("hourly"),
+    annual: document.getElementById("annual"),
+    statusBox: document.getElementById("status-box"),
+    statusText: document.getElementById("status-text"),
+    gross: document.getElementById("m-gross"),
+    grossNote: document.getElementById("m-gross-note"),
+    hours: document.getElementById("m-hours"),
+    hoursNote: document.getElementById("m-hours-note"),
+    net: document.getElementById("m-net"),
+    netNote: document.getElementById("m-net-note"),
+    payback: document.getElementById("m-payback"),
+    paybackNote: document.getElementById("m-payback-note"),
+    roi: document.getElementById("m-roi"),
+    roiNote: document.getElementById("m-roi-note"),
+    bars: document.getElementById("bars"),
+    barGross: document.getElementById("bar-gross"),
+    barCost: document.getElementById("bar-cost"),
+    barGrossVal: document.getElementById("bar-gross-val"),
+    barCostVal: document.getElementById("bar-cost-val"),
+    steps: document.getElementById("steps"),
+    stepsList: document.getElementById("steps-list"),
+    live: document.getElementById("live-summary"),
+    copyFeedback: document.getElementById("copy-feedback")
+  };
+  var required = [
+    { el: els.volume,  name: "נפח חודשי" },
+    { el: els.minutes, name: "דקות שנחסכות" },
+    { el: els.hourly,  name: "עלות שעה" }
+  ];
+  var allNumeric = required.map(function(r){ return r.el; }).concat([els.annual]);
+
+  var ilsFmt = new Intl.NumberFormat("he-IL", { style:"currency", currency:"ILS", maximumFractionDigits:0 });
+  var numFmt = new Intl.NumberFormat("he-IL", { maximumFractionDigits:2 });
+  function ils(n){ return ilsFmt.format(Math.round(n)); }
+  function num(n){ return numFmt.format(n); }
+
+  // Returns {value:number|null, invalid:boolean}
+  function readField(el){
+    var raw = el.value.trim();
+    if (raw === "") return { value:null, invalid:false };
+    var v = Number(raw);
+    if (!isFinite(v) || v < 0) return { value:null, invalid:true };
+    return { value:v, invalid:false };
+  }
+
+  function setError(el, invalid){
+    var err = document.getElementById(el.id + "-error");
+    if (!err) return;
+    if (invalid){
+      err.textContent = "הזינו מספר שאינו שלילי, או השאירו ריק.";
+      err.classList.add("show");
+      el.setAttribute("aria-invalid","true");
+    } else {
+      err.textContent = "";
+      err.classList.remove("show");
+      el.removeAttribute("aria-invalid");
+    }
+  }
+
+  function setMetric(el, text, tone){
+    el.textContent = text;
+    el.classList.remove("pos","neg");
+    if (tone) el.classList.add(tone);
+  }
+
+  var liveTimer = null;
+  function announce(text){
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function(){ els.live.textContent = text; }, 600);
+  }
+
+  var lastSummary = "";
+
+  function compute(){
+    var vals = {}, missing = [], anyInvalid = false;
+    required.forEach(function(r){
+      var res = readField(r.el);
+      setError(r.el, res.invalid);
+      if (res.invalid) anyInvalid = true;
+      vals[r.el.id] = res.value;
+      if (res.value === null) missing.push(r.name);
+    });
+    var annualRes = readField(els.annual);
+    setError(els.annual, annualRes.invalid);
+    if (annualRes.invalid) anyInvalid = true;
+    var annual = annualRes.value;
+    var task = els.task.value.trim();
+
+    // Reset to no-data state first; fill in only what the inputs support.
+    setMetric(els.gross, NO_DATA); els.grossNote.textContent = "לפני ניכוי עלות הפתרון";
+    setMetric(els.hours, NO_DATA); els.hoursNote.textContent = "נפח × זמן שנחסך";
+    setMetric(els.net, NO_DATA);   els.netNote.textContent = "גולמי פחות עלות שנתית";
+    setMetric(els.payback, NO_DATA); els.paybackNote.textContent = "תוך כמה חודשים העלות מתכסה";
+    setMetric(els.roi, NO_DATA);   els.roiNote.textContent = "נטו חלקי עלות שנתית";
+    els.bars.classList.remove("show");
+    els.steps.hidden = true;
+    els.stepsList.innerHTML = "";
+
+    if (missing.length > 0){
+      els.statusBox.classList.remove("ok");
+      els.statusText.textContent = anyInvalid
+        ? "יש שדה עם ערך לא תקין — תקנו אותו או השאירו ריק. חסר: " + missing.join(", ") + "."
+        : (missing.length === 3
+            ? "אין נתון עדיין — הזינו נפח חודשי, דקות שנחסכות ועלות שעה, או טענו את הדוגמה."
+            : "אין נתון עדיין — חסר: " + missing.join(", ") + ". לא מנחשים בשבילכם.");
+      lastSummary = "";
+      announce(els.statusText.textContent);
+      return;
+    }
+
+    var volume = vals.volume, minutes = vals.minutes, hourly = vals.hourly;
+    var hoursSaved = minutes / 60;
+    var hoursPerMonth = volume * hoursSaved;
+    var monthlyGross = hoursPerMonth * hourly;
+    var annualGross = monthlyGross * 12;
+
+    setMetric(els.gross, ils(annualGross));
+    els.grossNote.textContent = task ? ("עבור: " + task + " · לפני ניכוי עלות הפתרון") : "לפני ניכוי עלות הפתרון";
+    setMetric(els.hours, num(hoursPerMonth) + " שעות");
+    els.hoursNote.textContent = "שווה ערך ל־" + num(hoursPerMonth * 12) + " שעות בשנה";
+
+    var steps = [
+      "זמן שנחסך בכל פעם: " + num(minutes) + " דקות = " + num(hoursSaved) + " שעות",
+      "בחודש: " + num(volume) + " פעמים × " + num(hoursSaved) + " שעות = " + num(hoursPerMonth) + " שעות",
+      "ערך חודשי: " + num(hoursPerMonth) + " שעות × " + ils(hourly) + " = " + ils(monthlyGross),
+      "ערך שנתי גולמי: " + ils(monthlyGross) + " × 12 = " + ils(annualGross)
+    ];
+
+    var summaryLines = [
+      "מחשבון ROI" + (task ? " — " + task : ""),
+      "נפח חודשי: " + num(volume) + " פעמים",
+      "זמן שנחסך בכל פעם: " + num(minutes) + " דקות",
+      "עלות שעה: " + ils(hourly),
+      "שעות שנחסכות בחודש: " + num(hoursPerMonth),
+      "חיסכון שנתי גולמי: " + ils(annualGross)
+    ];
+
+    if (annual === null){
+      els.statusBox.classList.add("ok");
+      els.statusText.textContent = "החיסכון הגולמי מחושב. כדי לקבל נטו, החזר השקעה ו־ROI — הוסיפו עלות שנתית של הפתרון. עד אז: אין נתון.";
+      els.netNote.textContent = "חסרה עלות שנתית — אין נתון";
+      els.paybackNote.textContent = "חסרה עלות שנתית — אין נתון";
+      els.roiNote.textContent = "חסרה עלות שנתית — אין נתון";
+      summaryLines.push("עלות שנתית: אין נתון", "חיסכון שנתי נטו: אין נתון", "החזר השקעה: אין נתון", "ROI שנתי: אין נתון");
+    } else {
+      var net = annualGross - annual;
+      setMetric(els.net, ils(net), net > 0 ? "pos" : (net < 0 ? "neg" : null));
+      els.netNote.textContent = ils(annualGross) + " פחות " + ils(annual);
+      steps.push("נטו שנתי: " + ils(annualGross) + " − " + ils(annual) + " = " + ils(net));
+      summaryLines.push("עלות שנתית: " + ils(annual), "חיסכון שנתי נטו: " + ils(net));
+
+      if (annual === 0){
+        setMetric(els.payback, "מיידי");
+        els.paybackNote.textContent = "העלות השנתית היא 0";
+        setMetric(els.roi, NO_DATA);
+        els.roiNote.textContent = "ROI לא מוגדר כשעלות היא 0";
+        summaryLines.push("החזר השקעה: מיידי", "ROI שנתי: אין נתון (עלות 0)");
+      } else if (monthlyGross <= 0){
+        setMetric(els.payback, NO_DATA);
+        els.paybackNote.textContent = "אין חיסכון חודשי שיכסה את העלות";
+        var roi0 = (net / annual) * 100;
+        setMetric(els.roi, num(roi0) + "%", roi0 > 0 ? "pos" : "neg");
+        summaryLines.push("החזר השקעה: אין נתון (אין חיסכון חודשי)", "ROI שנתי: " + num(roi0) + "%");
+      } else {
+        var paybackMonths = annual / monthlyGross;
+        setMetric(els.payback, num(paybackMonths) + " חודשים", paybackMonths <= 12 ? "pos" : null);
+        els.paybackNote.textContent = ils(annual) + " חלקי " + ils(monthlyGross) + " בחודש";
+        var roi = (net / annual) * 100;
+        setMetric(els.roi, num(roi) + "%", roi > 0 ? "pos" : (roi < 0 ? "neg" : null));
+        els.roiNote.textContent = ils(net) + " חלקי " + ils(annual);
+        steps.push("החזר השקעה: " + ils(annual) + " ÷ " + ils(monthlyGross) + " = " + num(paybackMonths) + " חודשים");
+        steps.push("ROI שנתי: " + ils(net) + " ÷ " + ils(annual) + " = " + num(roi) + "%");
+        summaryLines.push("החזר השקעה: " + num(paybackMonths) + " חודשים", "ROI שנתי: " + num(roi) + "%");
+      }
+
+      els.statusBox.classList.add("ok");
+      els.statusText.textContent = net > 0
+        ? "התהליך הזה עולה יותר מהפתרון — שווה בדיקת פיילוט קטנה ומדודה."
+        : (net < 0
+            ? "במספרים האלה הפתרון עולה יותר ממה שהוא חוסך — אולי תהליך אחר צריך להיות ראשון בתור."
+            : "נקודת איזון: החיסכון שווה בדיוק לעלות.");
+
+      var max = Math.max(annualGross, annual, 1);
+      els.barGross.style.width = Math.max(2, (annualGross / max) * 100) + "%";
+      els.barCost.style.width = Math.max(2, (annual / max) * 100) + "%";
+      els.barGrossVal.textContent = ils(annualGross);
+      els.barCostVal.textContent = ils(annual);
+      els.bars.classList.add("show");
+    }
+
+    els.stepsList.innerHTML = "";
+    steps.forEach(function(s){
+      var li = document.createElement("li");
+      li.textContent = s;
+      els.stepsList.appendChild(li);
+    });
+    els.steps.hidden = false;
+
+    lastSummary = summaryLines.join("\n");
+    logCalculation({
+      volume: volume, minutesSaved: minutes, hourlyCost: hourly,
+      annualCost: annual, hoursPerMonth: Math.round(hoursPerMonth * 100) / 100,
+      annualGross: Math.round(annualGross),
+      annualNet: annual === null ? null : Math.round(annualGross - annual)
+    });
+    announce("חיסכון שנתי גולמי: " + ils(annualGross) + ". " + els.statusText.textContent);
+  }
+
+  allNumeric.concat([els.task]).forEach(function(el){
+    el.addEventListener("input", function(){ els.copyFeedback.textContent = ""; compute(); });
+  });
+
+  document.getElementById("example-btn").addEventListener("click", function(){
+    els.task.value = "דוח שבועי";
+    els.volume.value = "4.33";
+    els.minutes.value = "120";
+    els.hourly.value = "160";
+    els.annual.value = "";
+    els.copyFeedback.textContent = "נטענה הדוגמה: דוח שבועי, שעתיים בכל פעם, 160 ₪ לשעה. העלות השנתית נשארה ריקה — אין נתון.";
+    logEvent("example_loaded", {});
+    compute();
+    document.getElementById("results-title").scrollIntoView({ block:"nearest" });
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", function(){
+    [els.task, els.volume, els.minutes, els.hourly, els.annual].forEach(function(el){ el.value = ""; });
+    els.copyFeedback.textContent = "";
+    logEvent("clear", {});
+    compute();
+    els.task.focus();
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", function(){
+    if (!lastSummary){
+      els.copyFeedback.textContent = "אין עדיין תוצאה להעתקה — מלאו את שלושת השדות הנדרשים.";
+      return;
+    }
+    logEvent("copy_summary", {});
+    function done(){ els.copyFeedback.textContent = "הסיכום הועתק. אפשר להדביק אותו במייל או במצגת."; }
+    function fail(){ els.copyFeedback.textContent = "ההעתקה נכשלה בדפדפן הזה. הסיכום: " + lastSummary.replace(/\n/g, " · "); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = lastSummary;
+      ta.setAttribute("readonly","");
+      ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? done() : fail(); }
+      catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById("download-log-btn").addEventListener("click", function(){
+    var log = readLog();
+    if (!log.length){
+      els.copyFeedback.textContent = "הלוג ריק עדיין — חשבו משהו קודם.";
+      return;
+    }
+    var blob = new Blob([JSON.stringify(log, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "roi-calculator-usage-log.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    els.copyFeedback.textContent = "הלוג הורד (" + log.length + " אירועים).";
+  });
+
+  var ctaLink = document.getElementById("cta-link");
+  if (ctaLink){
+    ctaLink.addEventListener("click", function(){ logEvent("cta_click", {}); });
+  }
+
+  logEvent("page_view", { path: window.location.pathname });
+  compute();
+})();
+</script>
+</body>
+</html>

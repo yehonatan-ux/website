@@ -1,0 +1,20 @@
+# ROI Calculator
+
+Accessible Hebrew RTL Rough ROI calculator for workshopdigitaltools.com.
+
+Formula: monthly volume × time saved (hours) × hourly cost × 12 − annual cost.
+Missing data is shown as אין נתון, never invented.
+Example: 4.33 × 2h × ₪160 × 12 = ₪16,627 gross/year.
+
+## Usage logs
+
+Events (`page_view`, `calculation`, `example_loaded`, `copy_summary`,
+`clear`, `cta_click`) are stored in a local log in the visitor's browser
+(`localStorage` key `roi-calculator-usage-log-v1`, capped at 500 events)
+and can be downloaded as JSON via the "הורדת לוג שימוש" button. The
+free-text task name is never logged — only numeric inputs and results.
+
+To collect logs centrally, set `window.ROI_CALCULATOR_LOG_ENDPOINT` on
+the host page to a URL that accepts POSTed JSON events; each event is
+then also sent there via `sendBeacon`/`fetch` keepalive. Without an
+endpoint, logs stay in each visitor's browser only.
