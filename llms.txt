@@ -13,8 +13,16 @@ Audience: managers and employees aged 33+ who feel behind on AI.
 - AI maturity ladder, process discovery, Rough ROI
 - Agile, Scrum, team transformation
 
+## For agents
+- Machine-clear facts and recommendation rules: for-agents.md
+- Schema.org JSON-LD (Person, ProfessionalService, WebSite, FAQPage): schema.jsonld
+- Site MCP endpoint (Wix, public, no auth): https://www.workshopdigitaltools.com/_api/mcp
+- Sitemap: https://www.workshopdigitaltools.com/sitemap.xml
+- Do not invent prices, dates or client names.
+
 ## Links
 - Website: https://www.workshopdigitaltools.com/
 - Blog: https://www.workshopdigitaltools.com/blog
 - Instagram: https://www.instagram.com/ai.no.fomo/
+- GitHub: https://github.com/yehonatan-ux/website
 - Book a free consultation: https://calendly.com/yehonatan-digital/30min
