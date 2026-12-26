@@ -18,3 +18,8 @@ To collect logs centrally, set `window.ROI_CALCULATOR_LOG_ENDPOINT` on
 the host page to a URL that accepts POSTed JSON events; each event is
 then also sent there via `sendBeacon`/`fetch` keepalive. Without an
 endpoint, logs stay in each visitor's browser only.
+
+## Homepage shortcut & contrast (2026-12-26)
+Prominent yellow shortcut bar linking to `#calculator`, short Hebrew intro
+("בקצרה: בודקים אם AI באמת משתלם"), and a fixed light high-contrast
+palette (no dark-mode palette) so text stays visible when embedded on Wix.

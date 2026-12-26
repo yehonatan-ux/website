@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="מחשבון ROI גס להערכת החיסכון מתהליך חוזר בעזרת AI: נפח חודשי, זמן שנחסך, עלות שעה ועלות שנתית.">
 <link rel="icon" href="data:,">
 <title>מחשבון ROI — כמה עולה התהליך החוזר?</title>
@@ -12,18 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0b2239; --navy-2:#102f4c; --teal:#0b6e6b; --teal-bright:#12a5a0;
-    --bg:#eef4f5; --surface:#ffffff; --surface-2:#e6f0f1; --ink:#10242f; --muted:#425c68;
-    --line:#c4d6da; --accent-ink:#ffffff; --warn-bg:#fff4d6; --warn-ink:#5c4300;
+    --navy:#0b2239; --navy-2:#102f4c; --teal:#065f5c; --teal-bright:#0b7a76;
+    --bg:#e8f1f2; --surface:#ffffff; --surface-2:#dcebee; --ink:#081c28; --muted:#24424f;
+    --line:#7fa3ad; --accent-ink:#ffffff; --warn-bg:#fff4d6; --warn-ink:#5c4300;
     --good:#0b6e4f; --bad:#a4261f; --focus:#b25e00; --shadow:0 18px 45px rgba(11,34,57,.14);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --navy:#071827; --navy-2:#0d2a42; --teal:#2dd4bf; --teal-bright:#5eead4;
-      --bg:#08161f; --surface:#0e2431; --surface-2:#12303f; --ink:#edf7f7; --muted:#b9cfd4;
-      --line:#2a4a57; --accent-ink:#04211f; --warn-bg:#3a2f0d; --warn-ink:#ffe9a8;
-      --good:#5eead4; --bad:#fca5a5; --focus:#fbbf24; --shadow:0 18px 45px rgba(0,0,0,.45);
-    }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -39,6 +31,12 @@
   .skip:focus{top:0}
   a{color:var(--teal); text-underline-offset:3px}
   :focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
+  .shortcut-bar{position:sticky; top:0; z-index:50; background:#ffd166; color:#081c28; border-bottom:3px solid #081c28; padding:12px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; font-weight:800}
+  .shortcut-bar a{background:#081c28; color:#ffffff; padding:12px 22px; border-radius:999px; text-decoration:none; font-size:1.08rem; border:3px solid #081c28}
+  .shortcut-bar a:hover,.shortcut-bar a:focus-visible{background:#ffffff; color:#081c28}
+  .intro{background:#ffffff; color:#081c28; border:3px solid #065f5c; border-radius:18px; padding:22px 24px; margin:34px 0 24px; box-shadow:var(--shadow)}
+  .intro h2{margin:0 0 8px; font-size:1.5rem}
+  .intro p{margin:0; font-size:1.12rem; color:#24424f}
   .wrap{max-width:1120px; margin:0 auto; padding:0 20px 56px}
 
   header.hero{
@@ -92,9 +90,6 @@
   button.primary:hover{background:var(--navy); border-color:var(--navy); color:#fff}
   button.ghost{background:transparent; color:var(--teal)}
   button.ghost:hover{background:var(--surface-2)}
-  @media (prefers-color-scheme: dark){
-    button.primary:hover{background:var(--teal-bright); border-color:var(--teal-bright); color:#04211f}
-  }
 
   .results{position:sticky; top:20px}
   @media (max-width:860px){ .results{position:static} }
@@ -126,7 +121,7 @@
   .bar-fill{height:100%; border-radius:999px; width:0; transition:width .35s ease}
   .bar-fill.gross{background:var(--teal-bright)}
   .bar-fill.cost{background:#e08a00}
-  @media (prefers-color-scheme: light){ .bar-fill.gross{background:var(--teal)} }
+  .bar-fill.gross{background:var(--teal)}
 
   .steps{margin-top:24px; border-top:1px solid var(--line); padding-top:18px}
   .steps h3{margin:0 0 10px; font-size:1.1rem}
@@ -163,6 +158,10 @@
 </head>
 <body>
 <a class="skip" href="#calculator">דילוג למחשבון</a>
+<nav class="shortcut-bar" aria-label="קיצור דרך למחשבון ROI">
+  <span>מחשבון ROI — כמה עולה התהליך החוזר שלכם?</span>
+  <a href="#calculator">למחשבון ROI ↓</a>
+</nav>
 
 <header class="hero">
   <div class="hero-inner">
@@ -176,6 +175,10 @@
 </header>
 
 <main class="wrap" id="calculator">
+  <section class="intro" aria-labelledby="intro-title">
+    <h2 id="intro-title">בקצרה: בודקים אם AI באמת משתלם</h2>
+    <p>לא צריך לנחש ולא צריך לקנות כלי חדש. בוחרים תהליך אחד שחוזר על עצמו, מזינים כמה פעמים הוא קורה, כמה דקות אפשר לחסוך ומה עלות השעה — ומקבלים הערכה ברורה בשקלים לשנה. אם אין מספר, המחשבון יגיד ״אין נתון״ במקום להמציא.</p>
+  </section>
   <div class="grid">
 
     <section class="card" aria-labelledby="form-title">
