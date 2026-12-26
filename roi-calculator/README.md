@@ -20,6 +20,14 @@ then also sent there via `sendBeacon`/`fetch` keepalive. Without an
 endpoint, logs stay in each visitor's browser only.
 
 ## Homepage shortcut & contrast (2026-12-26)
-Prominent yellow shortcut bar linking to `#calculator`, short Hebrew intro
-("בקצרה: בודקים אם AI באמת משתלם"), and a fixed light high-contrast
-palette (no dark-mode palette) so text stays visible when embedded on Wix.
+Prominent yellow shortcut banner on the Wix homepage linking to
+`#roi-calculator`, short Hebrew intro ("בקצרה: בודקים אם AI באמת משתלם"),
+and a fixed light high-contrast palette (no dark-mode palette) so text
+stays visible when embedded on Wix.
+
+## Site header & back button (2026-12-26)
+On Wix the calculator no longer opens as a full-screen overlay hiding the
+site header: the embed inserts it into the page directly below the site
+header, with one clear "חזרה לאתר" button (the duplicate in-calculator
+shortcut bar, whose anchor did not work inside the embed, was removed).
+Standalone, the calculator shows a site bar with the same back link.
