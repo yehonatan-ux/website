@@ -60,8 +60,8 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .toggle label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;background:#fff}
 .toggle input{width:20px;height:20px;accent-color:var(--teal)}
 .toggle label:has(input:checked){background:var(--surface2);border-color:var(--teal)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--teal)}
-.range-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-weight:700}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--teal);direction:ltr}
+.range-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-weight:700;direction:ltr}
 .derived{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700}
 .time-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .time-row label{font-size:.95rem;color:var(--muted);margin-bottom:4px}
@@ -146,12 +146,12 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <div class="field">
 <label for="people">כמה אנשים עושים את התהליך? <span class="req" aria-hidden="true">*</span></label>
 <p class="hint" id="people-hint">אם רק אתם — השאירו 1.</p>
-<div class="input-row"><input type="number" id="people" inputmode="decimal" min="0" step="any" value="1" required aria-required="true" aria-describedby="people-hint people-error"><span class="unit">אנשים</span></div>
+<div class="input-row"><input type="number" id="people" inputmode="numeric" min="1" step="1" value="1" required aria-required="true" aria-describedby="people-hint people-error"><span class="unit">אנשים</span></div>
 <p class="error" id="people-error" role="alert"></p>
 </div>
 <div class="field">
 <label for="volume">כמה פעמים בחודש כל אדם עושה זאת? <span class="req" aria-hidden="true">*</span></label>
-<p class="hint" id="volume-hint">עושים את זה פעם בשבוע? כתבו 4. פעמיים בשבוע? כתבו 8.</p>
+<p class="hint" id="volume-hint">עושים את זה פעם בשבוע? כתבו 4. פעמיים בשבוע? כתבו 8. בדוגמה למטה כתוב 4.33, כי בחודש יש בערך 4.33 שבועות.</p>
 <div class="input-row"><input type="number" id="volume" inputmode="decimal" min="0" step="any" required aria-required="true" aria-describedby="volume-hint volume-error" placeholder="למשל 4"><span class="unit">פעמים בחודש</span></div>
 <p class="error" id="volume-error" role="alert"></p>
 </div>
@@ -159,8 +159,8 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <span class="field-label">כמה זמן זה לוקח היום בכל פעם? <span class="req" aria-hidden="true">*</span></span>
 <p class="hint" id="duration-hint">למשל שעה וחצי: כתבו 1 בשעות ו־30 בדקות. שלוש שעות: כתבו 3 בשעות.</p>
 <div class="time-row">
-<div><label for="duration-hours">שעות</label><input type="number" id="duration-hours" inputmode="decimal" min="0" step="any" aria-describedby="duration-hint duration-error" placeholder="למשל 1"></div>
-<div><label for="duration-minutes">דקות</label><input type="number" id="duration-minutes" inputmode="decimal" min="0" step="any" aria-describedby="duration-hint duration-error" placeholder="למשל 30"></div>
+<div><label for="duration-hours">שעות</label><input type="number" id="duration-hours" inputmode="numeric" min="0" step="1" aria-describedby="duration-hint duration-error" placeholder="למשל 1"></div>
+<div><label for="duration-minutes">דקות</label><input type="number" id="duration-minutes" inputmode="numeric" min="0" max="59" step="1" aria-describedby="duration-hint duration-error" placeholder="למשל 30"></div>
 </div>
 <p class="derived" id="duration-echo" style="margin-top:10px">כתבו כמה זמן זה לוקח היום.</p>
 <p class="error" id="duration-error" role="alert"></p>
@@ -168,7 +168,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <div class="field" id="saving-field">
 <label for="saving-pct">כמה מהזמן הזה AI יכול לחסוך?</label>
 <p class="hint" id="saving-hint">הערכה זהירה: 30%. כולל זמן בדיקה ותיקונים של התוצאה. אם לא בטוחים, השאירו 30%.</p>
-<input type="range" id="saving-pct" min="10" max="70" step="5" value="30" aria-describedby="saving-hint derived">
+<input type="range" dir="ltr" id="saving-pct" min="10" max="70" step="5" value="30" aria-describedby="saving-hint derived">
 <div class="range-row"><span>10%</span><span id="saving-value">30%</span><span>70%</span></div>
 <p class="derived" id="derived">כתבו כמה זמן זה לוקח היום, ונראה כמה זמן ייחסך בכל פעם.</p>
 </div>
@@ -176,8 +176,8 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <span class="field-label">יודעים בדיוק כמה זמן ייחסך בכל פעם? כתבו כאן <span class="opt">(לא חובה)</span></span>
 <p class="hint" id="override-hint">רק אם מדדתם בעצמכם. אם תכתבו כאן, האחוז שלמעלה יכבה.</p>
 <div class="time-row">
-<div><label for="override-hours">שעות</label><input type="number" id="override-hours" inputmode="decimal" min="0" step="any" aria-describedby="override-hint override-error" placeholder="למשל 0"></div>
-<div><label for="override-minutes">דקות</label><input type="number" id="override-minutes" inputmode="decimal" min="0" step="any" aria-describedby="override-hint override-error" placeholder="למשל 30"></div>
+<div><label for="override-hours">שעות</label><input type="number" id="override-hours" inputmode="numeric" min="0" step="1" aria-describedby="override-hint override-error" placeholder="למשל 0"></div>
+<div><label for="override-minutes">דקות</label><input type="number" id="override-minutes" inputmode="numeric" min="0" max="59" step="1" aria-describedby="override-hint override-error" placeholder="למשל 30"></div>
 </div>
 <p class="error" id="override-error" role="alert"></p>
 </div>
@@ -210,7 +210,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 </div>
 <p class="hint" id="copy-feedback" role="status" style="margin-top:12px"></p>
 </form>
-<div class="sticky-bar" aria-hidden="true"><span id="sticky-result">אין נתון עדיין</span><a href="#results-title">לתוצאה</a></div>
+<div class="sticky-bar"><span id="sticky-result">אין נתון עדיין</span><a href="#results-title">לתוצאה</a></div>
 </section>
 <section class="card results" aria-labelledby="results-title">
 <h2 id="results-title">התוצאה</h2>
@@ -241,7 +241,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 <div><h2 id="cta-title">רוצים לבדוק את זה על תהליך אמיתי?</h2><p>שיחת מיפוי קצרה ללא עלות: נבדוק את ההנחות, נבחר תהליך אחד לפיילוט ונראה אם זה באמת משתלם. בלי התחייבות.</p></div>
 <a class="btn-link" id="cta-link" href="https://calendly.com/yehonatan-digital/30min" target="_blank" rel="noopener">קביעת שיחת ייעוץ ללא עלות</a>
 </section>
-<footer><p>מחשבון פשוט להערכה ראשונית בלבד, מאת יהונתן שלם · ייעוץ והטמעת AI לארגונים. שם התהליך אינו נשמר בלוג השימוש המקומי בדפדפן.</p></footer>
+<footer><p>מחשבון פשוט להערכה ראשונית בלבד, מאת יהונתן שלם · ייעוץ והטמעת AI לארגונים. המספרים שהזנתם נשמרים רק בדפדפן שלכם, בלי שם התהליך, ולא נשלחים ליהונתן.</p></footer>
 </main>
 <script>
 (function(){
@@ -249,7 +249,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.95rem;text-align:center}
 var NO_DATA="אין נתון";
 var LOG_KEY="roi-calculator-usage-log-v1",LOG_CAP=500;
 function readLog(){try{var p=JSON.parse(window.localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(p)?p:[]}catch(e){return[]}}
-function logEvent(type,data){var entry={ts:new Date().toISOString(),type:type};if(data){for(var k in data)if(Object.prototype.hasOwnProperty.call(data,k))entry[k]=data[k]}try{var log=readLog();log.push(entry);if(log.length>LOG_CAP)log=log.slice(log.length-LOG_CAP);window.localStorage.setItem(LOG_KEY,JSON.stringify(log))}catch(e){}var ep=window.ROI_CALCULATOR_LOG_ENDPOINT;if(ep){try{var payload=JSON.stringify(entry);if(!(navigator.sendBeacon&&navigator.sendBeacon(ep,new Blob([payload],{type:"application/json"}))))fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:payload,keepalive:true}).catch(function(){})}catch(e){}}}
+function logEvent(type,data){var entry={ts:new Date().toISOString(),type:type};if(data){for(var k in data)if(Object.prototype.hasOwnProperty.call(data,k))entry[k]=data[k]}try{var log=readLog();log.push(entry);if(log.length>LOG_CAP)log=log.slice(log.length-LOG_CAP);window.localStorage.setItem(LOG_KEY,JSON.stringify(log))}catch(e){}}
 var lastSig="",calcTimer=null;
 function logCalculation(data){var sig=JSON.stringify(data);if(sig===lastSig)return;clearTimeout(calcTimer);calcTimer=setTimeout(function(){lastSig=sig;logEvent("calculation",data)},1500)}
 function $(id){return document.getElementById(id)}
@@ -263,6 +263,8 @@ function setError(el,invalid,required){var err=$(el.id+"-error");if(!err)return;
 function setGroupError(id,show,text){var err=$(id);if(!err)return;err.textContent=show?text:"";err.classList.toggle("show",!!show)}
 function readTime(hoursEl,minutesEl){
  var h=readField(hoursEl),m=readField(minutesEl);
+ if(m.value!==null&&(m.value>59||Math.floor(m.value)!==m.value))m.invalid=true;
+ if(h.value!==null&&Math.floor(h.value)!==h.value)h.invalid=true;
  if(h.invalid||m.invalid)return{minutes:null,invalid:true,entered:true};
  if(h.value===null&&m.value===null)return{minutes:null,invalid:false,entered:false};
  return{minutes:(h.value||0)*60+(m.value||0),invalid:false,entered:true};
@@ -310,6 +312,7 @@ function compute(){
  var overrideR=readTime(els.overrideHours,els.overrideMinutes);
  var overrideActive=overrideR.entered&&!overrideR.invalid&&overrideR.minutes>0;
  var overrideZero=overrideR.entered&&!overrideR.invalid&&overrideR.minutes===0;
+ if(peopleR.value!==null&&Math.floor(peopleR.value)!==peopleR.value)peopleR.invalid=true;
  setError(els.people,peopleR.invalid||peopleR.value===0,true);
  setError(els.volume,volumeR.invalid||volumeR.value===0,true);
  setError(els.hourly,hourlyR.invalid||hourlyR.value===0,true);
@@ -332,10 +335,12 @@ function compute(){
  if(volumeR.value===null||volumeR.value===0)missing.push("כמה פעמים בחודש");
  if(durationMinutes===null||durationMinutes===0)missing.push("כמה זמן זה לוקח היום");
  if(hourlyR.value===null||hourlyR.value===0)missing.push("כמה עולה שעת עבודה");
- var anyInvalid=peopleR.invalid||volumeR.invalid||durationR.invalid||hourlyR.invalid||overrideR.invalid||overrideZero||setupR.invalid||annualR.invalid;
+ var overrideTooBig=overrideActive&&durationMinutes!==null&&durationMinutes>0&&overrideR.minutes>durationMinutes;
+ if(overrideTooBig)setGroupError("override-error",true,"אי אפשר לחסוך יותר זמן ממה שזה לוקח היום. כתבו זמן קטן יותר, או מחקו את המספר.");
+ var anyInvalid=peopleR.invalid||volumeR.invalid||durationR.invalid||hourlyR.invalid||overrideR.invalid||overrideZero||overrideTooBig||setupR.invalid||annualR.invalid;
  if(missing.length||anyInvalid){
   els.statusBox.classList.remove("ok");
-  els.statusText.textContent=anyInvalid?"יש שדה עם מספר לא תקין — תקנו אותו.":("אין נתון עדיין — חסר: "+missing.join(", ")+". לא מנחשים בשבילכם.");
+  els.statusText.textContent=overrideTooBig?"הזמן שייחסך גדול מהזמן שזה לוקח היום — תקנו אותו, לא מחשבים ככה.":anyInvalid?"יש שדה עם מספר לא תקין — תקנו אותו.":("אין נתון עדיין — חסר: "+missing.join(", ")+". לא מנחשים בשבילכם.");
   announce(els.statusText.textContent);
   return;
  }
@@ -368,8 +373,9 @@ function compute(){
  els.hoursNote.textContent="זה בערך "+formatDuration(savedMinutesPerMonth*12)+" בשנה, לכל האנשים יחד";
  setMetric(els.gross,ils(annualGross));
  els.grossNote.textContent=task?("לפני שמשלמים על הפתרון · עבור: "+task):"לפני שמשלמים על הפתרון";
- setMetric(els.breakeven,ils(annualGross)+" בשנה");
- els.breakevenNote.textContent="אם הפתרון עולה פחות מזה בשנה, אתם מרוויחים";
+ var breakevenAnnual=hasCosts?Math.max(0,annualGross-setup):annualGross;
+ setMetric(els.breakeven,ils(breakevenAnnual)+" בשנה");
+ els.breakevenNote.textContent=hasCosts&&setup>0?("בשנה הראשונה, אחרי הקמה של "+ils(setup)+". בשנים הבאות: עד "+ils(annualGross)+" בשנה"):"אם הפתרון עולה פחות מזה בשנה, אתם מרוויחים";
  if(hasCosts){
   setMetric(els.hero,ils(netFirstYear),netFirstYear>0?"pos":(netFirstYear<0?"neg":null));
   els.heroNote.textContent="אחרי ששילמתם על הפתרון. בשנים הבאות יישארו ביד "+ils(netRecurring)+" בשנה";
@@ -413,6 +419,7 @@ function compute(){
   steps.push("מה שתשלמו בשנה הראשונה: הקמה "+ils(setup)+" + רישיונות "+ils(annual)+" = "+ils(firstYearCost));
   steps.push("מה נשאר ביד בשנה הראשונה: "+ils(annualGross)+" − "+ils(firstYearCost)+" = "+ils(netFirstYear));
   steps.push("ואם טעינו והחיסכון קטן בחצי: "+ils(halfGross)+" − "+ils(firstYearCost)+" = "+ils(halfNet)+" יישארו ביד");
+  steps.push("עד כמה כדאי לשלם בשנה? בשנה הראשונה עד "+ils(breakevenAnnual)+" לרישיונות, כי כבר שילמתם הקמה של "+ils(setup)+". בשנים הבאות עד "+ils(annualGross)+" בשנה");
  }else{
   steps.push("כמה הפתרון עולה: אין נתון. עד כמה כדאי לשלם בשנה? עד "+ils(annualGross));
   steps.push("ואם טעינו והחיסכון קטן בחצי: תחסכו "+ils(halfGross)+" בשנה, לפני שמשלמים על הפתרון");
@@ -420,8 +427,8 @@ function compute(){
  els.stepsList.innerHTML="";
  steps.forEach(function(s){var li=document.createElement("li");li.textContent=s;els.stepsList.appendChild(li)});
  els.steps.hidden=false;
- lastResult={task:task,people:people,freqValue:perMonthPerPerson,durationMinutes:durationMinutes,pct:pct,override:overrideActive?savedMinutes:null,savedMinutes:savedMinutes,hourly:hourlyR.value,setup:hasCosts?setup:null,annual:hasCosts?annual:null,hoursPerMonth:hoursPerMonth,savedMinutesPerMonth:savedMinutesPerMonth,annualGross:annualGross,netFirstYear:netFirstYear,netRecurring:netRecurring,halfNet:halfNet,halfGross:halfGross,breakeven:annualGross,paybackMonths:hasCosts&&monthlyGross>0?firstYearCost/monthlyGross:null,absurd:absurd,warnings:warnings,status:els.statusText.textContent};
- lastSummary=["כמה כסף תחסכו"+(task?" — "+task:""),"אנשים: "+num(people),"כל אדם עושה זאת: "+num(perMonthPerPerson)+" פעמים בחודש","היום זה לוקח בכל פעם: "+formatDuration(durationMinutes),"בכל פעם ייחסכו: "+formatDuration(savedMinutes)+(overrideActive?" (מספר שמדדתם)":" ("+pct+"% מהזמן)"),"מחיר שעת עבודה: "+ils(hourlyR.value),"זמן שייחסך בחודש: "+formatDuration(savedMinutesPerMonth),"כמה כסף תחסכו בשנה לפני עלויות: "+ils(annualGross),hasCosts?("מה נשאר ביד בשנה הראשונה: "+ils(netFirstYear)):"כמה הפתרון עולה: אין נתון","עד כמה כדאי לשלם בשנה: עד "+ils(annualGross)].join("\n");
+ lastResult={task:task,people:people,freqValue:perMonthPerPerson,durationMinutes:durationMinutes,pct:pct,override:overrideActive?savedMinutes:null,savedMinutes:savedMinutes,hourly:hourlyR.value,setup:hasCosts?setup:null,annual:hasCosts?annual:null,hoursPerMonth:hoursPerMonth,savedMinutesPerMonth:savedMinutesPerMonth,annualGross:annualGross,netFirstYear:netFirstYear,netRecurring:netRecurring,halfNet:halfNet,halfGross:halfGross,breakeven:breakevenAnnual,paybackMonths:hasCosts&&monthlyGross>0?firstYearCost/monthlyGross:null,absurd:absurd,warnings:warnings,status:els.statusText.textContent};
+ lastSummary=["כמה כסף תחסכו"+(task?" — "+task:""),"אנשים: "+num(people),"כל אדם עושה זאת: "+num(perMonthPerPerson)+" פעמים בחודש","היום זה לוקח בכל פעם: "+formatDuration(durationMinutes),"בכל פעם ייחסכו: "+formatDuration(savedMinutes)+(overrideActive?" (מספר שמדדתם)":" ("+pct+"% מהזמן)"),"מחיר שעת עבודה: "+ils(hourlyR.value),"זמן שייחסך בחודש: "+formatDuration(savedMinutesPerMonth),"כמה כסף תחסכו בשנה לפני עלויות: "+ils(annualGross),hasCosts?("מה נשאר ביד בשנה הראשונה: "+ils(netFirstYear)):"כמה הפתרון עולה: אין נתון","עד כמה כדאי לשלם בשנה: עד "+ils(breakevenAnnual)].join("\n");
  logCalculation({people:people,perMonthPerPerson:Math.round(perMonthPerPerson*100)/100,durationMinutes:durationMinutes,savingPct:pct,minutesSaved:Math.round(savedMinutes*100)/100,hourlyCost:hourlyR.value,setupCost:hasCosts?setup:null,annualCost:hasCosts?annual:null,hoursPerMonth:Math.round(hoursPerMonth*100)/100,annualGross:Math.round(annualGross),annualNet:hasCosts?Math.round(netFirstYear):null});
  announce(els.statusText.textContent);
 }
@@ -449,7 +456,7 @@ $("example-btn").addEventListener("click",function(){
  els.hourly.value="160";
  els.dontKnow.checked=false;els.setup.disabled=false;els.annual.disabled=false;
  els.setup.value="";els.annual.value="";
- els.feedback.textContent="נטענה הדוגמה: אדם אחד, דוח של שעתיים פעם בשבוע, וכל השעתיים נחסכות. מחיר שעת עבודה 160 ₪. לא כתבנו כמה פתרון עולה — אין נתון.";
+ els.feedback.textContent="נטענה הדוגמה: אדם אחד, דוח של שעתיים פעם בשבוע (בערך 4.33 פעמים בחודש, כי בחודש יש בערך 4.33 שבועות), וכל השעתיים נחסכות. מחיר שעת עבודה 160 ₪. לא כתבנו כמה פתרון עולה — אין נתון.";
  logEvent("example_loaded",{});
  compute();
  $("results-title").scrollIntoView({block:"nearest"});
@@ -543,17 +550,20 @@ function canvasToPdfBlob(canvas){
     }
     obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
     obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-    obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
+    obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R 7 0 R] >>");
     offsets[4]=offset;
     pushText("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+canvas.width+" /Height "+canvas.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.length+" >>\nstream\n");
     push(img);
     pushText("\nendstream\nendobj\n");
     var content="q 595 0 0 842 0 0 cm /Im1 Do Q";
     obj(5,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+    obj(6,"<< /Type /Annot /Subtype /Link /Rect [40 62 555 88] /Border [0 0 0] /A << /S /URI /URI (https://calendly.com/yehonatan-digital/30min) >> >>");
+    obj(7,"<< /Type /Annot /Subtype /Link /Rect [40 30 555 58] /Border [0 0 0] /A << /S /URI /URI (https://www.workshopdigitaltools.com/) >> >>");
+    obj(8,"<< /Title (Hamlatza - Yehonatan Shalem) /Author (Yehonatan Shalem) >>");
     var xref=offset;
-    var out="xref\n0 6\n0000000000 65535 f \n";
-    for(var i=1;i<=5;i++)out+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
-    out+="trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+    var out="xref\n0 9\n0000000000 65535 f \n";
+    for(var i=1;i<=8;i++)out+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+    out+="trailer\n<< /Size 9 /Root 1 0 R /Info 8 0 R >>\nstartxref\n"+xref+"\n%%EOF";
     pushText(out);
     resolve(new Blob(parts,{type:"application/pdf"}));
    },reject);
